@@ -39,3 +39,21 @@ SPECIFICATION
 - Effects: step differences 7-6, 8-7, 3-4, 2-3 on the log-RT scale; 90% HDI; pd
 - H1 criterion (this model): all four 90% HDIs entirely below 0
 - Figure: two panels — A six level means, B four step differences
+
+Job Card
+JOB
+H2 (pilot, perception): LBA (EMC2) group-level drift steps of the tracking accumulator vs ROPE
+FOLDER
+analyses/h2_lba_drift/ (new); models/lba_constrained_fixA/ (copied unchanged from the simulation repo)
+ROUTED READS
+- visualization/plot-types/plot-posterior.md
+- visualization/standards/EXPORT_STANDARD.md, COLOR_STANDARD.md, PANEL_TAGGING_STANDARD.md
+- regression/02_diagnostics.md (adapted to EMC2)
+SPECIFICATION
+- Model: lba_constrained_fixA (user: the model that recovered well, noMAD_T50 recovery)
+- Data: data/processed/task.csv; subjects 1..47, vg, R (emotional/neutral from chose_emotional), rt in s; no extra trimming
+- Priors and sampler exactly as the simulation (4 chains, blocked, stop criteria, max_tries 18, step 100)
+- Steps: v_cellvt7-v_cellvt6, v_cellvt8-v_cellvt7, v_cellvt3-v_cellvt4, v_cellvt2-v_cellvt3; 90% HDI
+- ROPE [-0.1, 0.1]; H2 met if every HDI lower bound > 0.1
+- Posterior predictive check: yes
+- Figure: A six tracking drifts, B four steps with ROPE band
