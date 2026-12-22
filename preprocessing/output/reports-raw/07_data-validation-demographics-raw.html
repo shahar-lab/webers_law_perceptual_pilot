@@ -1,0 +1,1230 @@
+<html><head><meta charset="UTF-8">
+<title>Data type validation: demographics</title>
+<style>
+body { font-family: -apple-system, Segoe UI, Helvetica, Arial, sans-serif;
+       max-width: 1100px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+h1 { border-bottom: 2px solid #333; padding-bottom: 0.3rem; }
+h2 { margin-top: 2rem; color: #333; }
+table { border-collapse: separate; border-spacing: 0; margin: 0.5rem 0 1.5rem; font-size: 0.9rem; }
+th, td { border: 1px solid #ddd; padding: 4px 10px; text-align: left; white-space: nowrap; }
+tbody tr:nth-child(even) { background: #f6f6f6; }
+tbody tr:hover { background: #eef4fb; }
+.scroll-x { overflow: auto; max-height: 20rem; border: 1px solid #ddd; margin-bottom: 1.5rem; }
+.scroll-x table { margin: 0; border: none; }
+.scroll-x thead th,
+.scroll-x thead td { position: sticky; z-index: 3; }
+.scroll-x thead tr:nth-child(1) th { top: 0; background: #333; color: #fff; }
+.scroll-x thead tr:nth-child(2) td { top: 2em; background: #e2e6ea; }
+.scroll-x thead tr:nth-child(3) td { top: 4em; background: #e2e6ea; }
+.meta-row { background: #e2e6ea !important; font-style: italic; }
+</style></head><body>
+<h1>Data type validation: demographics</h1>
+<h2>Data (56 rows)</h2>
+<div class="scroll-x">
+<table>
+ <thead>
+  <tr>
+   <th style="text-align:left;"> prolific_id </th>
+   <th style="text-align:left;"> status </th>
+   <th style="text-align:right;"> time_taken_s </th>
+   <th style="text-align:right;"> age </th>
+   <th style="text-align:left;"> sex </th>
+   <th style="text-align:left;"> gender </th>
+   <th style="text-align:left;"> handedness </th>
+   <th style="text-align:left;"> ethnicity </th>
+   <th style="text-align:left;"> country_of_birth </th>
+   <th style="text-align:left;"> country_of_residence </th>
+   <th style="text-align:left;"> nationality </th>
+   <th style="text-align:left;"> language </th>
+   <th style="text-align:left;"> student_status </th>
+   <th style="text-align:left;"> employment_status </th>
+   <th style="text-align:left;"> vision </th>
+   <th style="text-align:left;"> depression </th>
+   <th style="text-align:left;"> authenticity_check </th>
+   <th style="text-align:left;"> bot_check </th>
+   <th style="text-align:left;"> has_session_data </th>
+  </tr>
+ <tr class="meta-row"><td>factor</td><td>factor</td><td>integer</td><td>integer</td><td>factor</td><td>factor</td><td>factor</td><td>factor</td><td>factor</td><td>factor</td><td>factor</td><td>factor</td><td>factor</td><td>factor</td><td>factor</td><td>factor</td><td>factor</td><td>factor</td><td>logical</td></tr>
+<tr class="meta-row"><td>56 distinct values</td><td>AWAITING REVIEW</td><td>[1907 to 3099]</td><td>[18 to 57]</td><td>Female, Male</td><td>Man (including Trans Male/Trans Man), Woman (including Trans Female/Trans Woman)</td><td>Ambidextrous, Left-handed, Right-handed</td><td>Asian, Black, Mixed, Other, Prefer not to say, White</td><td>9 distinct values</td><td>8 distinct values</td><td>10 distinct values</td><td>English</td><td>No, Yes</td><td>Full-Time, Not in paid work (e.g. homemaker', 'retired or disabled), Other, Part-Time, Unemployed (and job seeking)</td><td>Yes</td><td>No</td><td>Pass</td><td>high</td><td>FALSE, TRUE</td></tr>
+</thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> 57b345d276b2ea0001c988bc </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 1991 </td>
+   <td style="text-align:right;"> 46 </td>
+   <td style="text-align:left;"> Female </td>
+   <td style="text-align:left;"> Woman (including Trans Female/Trans Woman) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> White </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Not in paid work (e.g. homemaker', 'retired or disabled) </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 5af1c4dfaec2b600010a96c9 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2219 </td>
+   <td style="text-align:right;"> 57 </td>
+   <td style="text-align:left;"> Female </td>
+   <td style="text-align:left;"> Woman (including Trans Female/Trans Woman) </td>
+   <td style="text-align:left;"> Left-handed </td>
+   <td style="text-align:left;"> White </td>
+   <td style="text-align:left;"> United States </td>
+   <td style="text-align:left;"> United States </td>
+   <td style="text-align:left;"> United States </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Other </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 5f46c67a25a21808e955969a </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2265 </td>
+   <td style="text-align:right;"> 41 </td>
+   <td style="text-align:left;"> Female </td>
+   <td style="text-align:left;"> Woman (including Trans Female/Trans Woman) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Other </td>
+   <td style="text-align:left;"> South Africa </td>
+   <td style="text-align:left;"> South Africa </td>
+   <td style="text-align:left;"> South Africa </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Unemployed (and job seeking) </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 653129416eb74adb10bb7c42 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2177 </td>
+   <td style="text-align:right;"> 36 </td>
+   <td style="text-align:left;"> Female </td>
+   <td style="text-align:left;"> Woman (including Trans Female/Trans Woman) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> White </td>
+   <td style="text-align:left;"> Canada </td>
+   <td style="text-align:left;"> Canada </td>
+   <td style="text-align:left;"> Canada </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> Other </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6658b4ae84cb793eeaa040b1 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2110 </td>
+   <td style="text-align:right;"> 41 </td>
+   <td style="text-align:left;"> Female </td>
+   <td style="text-align:left;"> Woman (including Trans Female/Trans Woman) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> White </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Part-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 66854a3fe3ee6c65ff1c3952 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2076 </td>
+   <td style="text-align:right;"> 23 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> Ireland </td>
+   <td style="text-align:left;"> South Africa </td>
+   <td style="text-align:left;"> South Africa </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Unemployed (and job seeking) </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6743c8da977b0d274dad1fc2 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2244 </td>
+   <td style="text-align:right;"> 32 </td>
+   <td style="text-align:left;"> Female </td>
+   <td style="text-align:left;"> Woman (including Trans Female/Trans Woman) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> Nigeria </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> Nigeria </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> Part-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> FALSE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 67894e51fef93dd9d83fb204 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 1976 </td>
+   <td style="text-align:right;"> 55 </td>
+   <td style="text-align:left;"> Female </td>
+   <td style="text-align:left;"> Woman (including Trans Female/Trans Woman) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> White </td>
+   <td style="text-align:left;"> Canada </td>
+   <td style="text-align:left;"> Canada </td>
+   <td style="text-align:left;"> Canada </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Part-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 67d0971411da4a743278e0e5 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2130 </td>
+   <td style="text-align:right;"> 24 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> Canada </td>
+   <td style="text-align:left;"> Canada </td>
+   <td style="text-align:left;"> Nigeria </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69177143d6297ce570f124ec </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 1977 </td>
+   <td style="text-align:right;"> 27 </td>
+   <td style="text-align:left;"> Female </td>
+   <td style="text-align:left;"> Woman (including Trans Female/Trans Woman) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> White </td>
+   <td style="text-align:left;"> New Zealand </td>
+   <td style="text-align:left;"> New Zealand </td>
+   <td style="text-align:left;"> New Zealand </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6998153b1d28ff630545fa88 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2066 </td>
+   <td style="text-align:right;"> 27 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Mixed </td>
+   <td style="text-align:left;"> Canada </td>
+   <td style="text-align:left;"> Canada </td>
+   <td style="text-align:left;"> Canada </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69c9bf858933c0f904fdc224 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2226 </td>
+   <td style="text-align:right;"> 43 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> White </td>
+   <td style="text-align:left;"> Canada </td>
+   <td style="text-align:left;"> Canada </td>
+   <td style="text-align:left;"> Canada </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Other </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69e8b29dc4b30b861d3a0b5d </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2086 </td>
+   <td style="text-align:right;"> 30 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> United States </td>
+   <td style="text-align:left;"> South Africa </td>
+   <td style="text-align:left;"> South Africa </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69f74c1bb1e5fc5a69ea0121 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2334 </td>
+   <td style="text-align:right;"> 36 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> Nigeria </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> Nigeria </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> Part-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69fcb733a359eaeff49f1730 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2205 </td>
+   <td style="text-align:right;"> 31 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> Nigeria </td>
+   <td style="text-align:left;"> Canada </td>
+   <td style="text-align:left;"> Canada </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Unemployed (and job seeking) </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a04ba68fd3445051e826000 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2571 </td>
+   <td style="text-align:right;"> 48 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a0a7c89e136a8fca99506ee </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 1973 </td>
+   <td style="text-align:right;"> 19 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> United States </td>
+   <td style="text-align:left;"> United States </td>
+   <td style="text-align:left;"> United States </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> Part-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> FALSE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a106b5d33b08b727cb82c65 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 1924 </td>
+   <td style="text-align:right;"> 29 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> White </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a1759a83da9f4ed875b332d </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2304 </td>
+   <td style="text-align:right;"> 37 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a19b14498b3d36bccc467cb </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2140 </td>
+   <td style="text-align:right;"> 37 </td>
+   <td style="text-align:left;"> Female </td>
+   <td style="text-align:left;"> Woman (including Trans Female/Trans Woman) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> Nigeria </td>
+   <td style="text-align:left;"> Canada </td>
+   <td style="text-align:left;"> Nigeria </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a54aa4ed0761f5353725f19 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 1979 </td>
+   <td style="text-align:right;"> 20 </td>
+   <td style="text-align:left;"> Female </td>
+   <td style="text-align:left;"> Woman (including Trans Female/Trans Woman) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Mixed </td>
+   <td style="text-align:left;"> United States </td>
+   <td style="text-align:left;"> India </td>
+   <td style="text-align:left;"> India </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> Part-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> FALSE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6ab08c18e7bd79ec1b1a5bba </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 1910 </td>
+   <td style="text-align:right;"> 52 </td>
+   <td style="text-align:left;"> Female </td>
+   <td style="text-align:left;"> Woman (including Trans Female/Trans Woman) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> White </td>
+   <td style="text-align:left;"> United States </td>
+   <td style="text-align:left;"> United States </td>
+   <td style="text-align:left;"> United States </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Part-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6ada36c9b7d067938d00f59f </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2216 </td>
+   <td style="text-align:right;"> 50 </td>
+   <td style="text-align:left;"> Female </td>
+   <td style="text-align:left;"> Woman (including Trans Female/Trans Woman) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Prefer not to say </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Part-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6adb5966d9ba8e133249bf48 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2127 </td>
+   <td style="text-align:right;"> 24 </td>
+   <td style="text-align:left;"> Female </td>
+   <td style="text-align:left;"> Woman (including Trans Female/Trans Woman) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> United States </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6aef9012eaf98b64b1037add </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2377 </td>
+   <td style="text-align:right;"> 32 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Asian </td>
+   <td style="text-align:left;"> Singapore </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> Singapore </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af44a4622cbd3020d3ecbc8 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2234 </td>
+   <td style="text-align:right;"> 43 </td>
+   <td style="text-align:left;"> Female </td>
+   <td style="text-align:left;"> Woman (including Trans Female/Trans Woman) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Part-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af63823ff3a20e94db86d54 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2741 </td>
+   <td style="text-align:right;"> 41 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> Nigeria </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> Nigeria </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af8833b893cb3293e7a2230 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2065 </td>
+   <td style="text-align:right;"> 28 </td>
+   <td style="text-align:left;"> Female </td>
+   <td style="text-align:left;"> Woman (including Trans Female/Trans Woman) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> White </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> Unemployed (and job seeking) </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af8b1e5b5182219df48c76f </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2265 </td>
+   <td style="text-align:right;"> 22 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> United States </td>
+   <td style="text-align:left;"> Spain </td>
+   <td style="text-align:left;"> Nigeria </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> FALSE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afb20d703cb9f9a358d4aca </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2296 </td>
+   <td style="text-align:right;"> 34 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> United States </td>
+   <td style="text-align:left;"> United States </td>
+   <td style="text-align:left;"> United States </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Part-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afb4a7613dfd9803268c182 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2223 </td>
+   <td style="text-align:right;"> 28 </td>
+   <td style="text-align:left;"> Female </td>
+   <td style="text-align:left;"> Woman (including Trans Female/Trans Woman) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> White </td>
+   <td style="text-align:left;"> United States </td>
+   <td style="text-align:left;"> United States </td>
+   <td style="text-align:left;"> United States </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> Part-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afc26995c8bc20cda104692 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2257 </td>
+   <td style="text-align:right;"> 19 </td>
+   <td style="text-align:left;"> Female </td>
+   <td style="text-align:left;"> Woman (including Trans Female/Trans Woman) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Asian </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> Part-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afd7ac2f3c47f0e5c49ee9d </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2067 </td>
+   <td style="text-align:right;"> 18 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> Nigeria </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> Part-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afdad40f7132ba20194f2e0 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2035 </td>
+   <td style="text-align:right;"> 27 </td>
+   <td style="text-align:left;"> Female </td>
+   <td style="text-align:left;"> Woman (including Trans Female/Trans Woman) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> Nigeria </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afddd494af60cb244070089 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2224 </td>
+   <td style="text-align:right;"> 29 </td>
+   <td style="text-align:left;"> Female </td>
+   <td style="text-align:left;"> Woman (including Trans Female/Trans Woman) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> Nigeria </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> Nigeria </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afe4c7b058ae6e68d075a1f </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2150 </td>
+   <td style="text-align:right;"> 32 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afee53a55ed97ea253904f8 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 3058 </td>
+   <td style="text-align:right;"> 44 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> Nigeria </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b001e1bb5bda3146db8bc24 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 1979 </td>
+   <td style="text-align:right;"> 39 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> White </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0552ff560ceedfd18359c3 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2020 </td>
+   <td style="text-align:right;"> 44 </td>
+   <td style="text-align:left;"> Female </td>
+   <td style="text-align:left;"> Woman (including Trans Female/Trans Woman) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> White </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b057f1ad2f5bf48fc37adc0 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2039 </td>
+   <td style="text-align:right;"> 21 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b05fb1d364ca2cbe78d7f21 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 1963 </td>
+   <td style="text-align:right;"> 56 </td>
+   <td style="text-align:left;"> Female </td>
+   <td style="text-align:left;"> Woman (including Trans Female/Trans Woman) </td>
+   <td style="text-align:left;"> Left-handed </td>
+   <td style="text-align:left;"> White </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Part-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b06c51509cacd4312a2ddf5 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2072 </td>
+   <td style="text-align:right;"> 35 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Ambidextrous </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0809cc739891ebc052363f </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2357 </td>
+   <td style="text-align:right;"> 24 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b086c1099d411e0e17ab4a9 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2392 </td>
+   <td style="text-align:right;"> 36 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> Nigeria </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> Nigeria </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0895b99e2d6387826e9900 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2230 </td>
+   <td style="text-align:right;"> 29 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Ambidextrous </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> Nigeria </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> Nigeria </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0ab2966cbaf61610dfa26b </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2206 </td>
+   <td style="text-align:right;"> 50 </td>
+   <td style="text-align:left;"> Female </td>
+   <td style="text-align:left;"> Woman (including Trans Female/Trans Woman) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b12a239a4882308bc837e33 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 1985 </td>
+   <td style="text-align:right;"> 39 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> White </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> FALSE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1350fab412a01f28d9f383 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2241 </td>
+   <td style="text-align:right;"> 33 </td>
+   <td style="text-align:left;"> Female </td>
+   <td style="text-align:left;"> Woman (including Trans Female/Trans Woman) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Asian </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Part-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b169af34ef430088008dc67 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2020 </td>
+   <td style="text-align:right;"> 24 </td>
+   <td style="text-align:left;"> Female </td>
+   <td style="text-align:left;"> Woman (including Trans Female/Trans Woman) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> Zimbabwe </td>
+   <td style="text-align:left;"> Australia </td>
+   <td style="text-align:left;"> Australia </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1713c5ef3e1a2fac520ae3 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 3099 </td>
+   <td style="text-align:right;"> 36 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> White </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> FALSE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b17df945376cd13e912e5c4 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2148 </td>
+   <td style="text-align:right;"> 43 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Ambidextrous </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> United States </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1a9a155b075c1e1bcccdaf </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2200 </td>
+   <td style="text-align:right;"> 32 </td>
+   <td style="text-align:left;"> Female </td>
+   <td style="text-align:left;"> Woman (including Trans Female/Trans Woman) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> White </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1ad9f06058cf0e620c257b </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2592 </td>
+   <td style="text-align:right;"> 31 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b202e5732cf3deb56f2c068 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2381 </td>
+   <td style="text-align:right;"> 27 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> Black </td>
+   <td style="text-align:left;"> United States </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> Nigeria </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b22a1953fe1c26932f4e296 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 2183 </td>
+   <td style="text-align:right;"> 36 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> White </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b22a223965659226b7c6c11 </td>
+   <td style="text-align:left;"> AWAITING REVIEW </td>
+   <td style="text-align:right;"> 1907 </td>
+   <td style="text-align:right;"> 32 </td>
+   <td style="text-align:left;"> Male </td>
+   <td style="text-align:left;"> Man (including Trans Male/Trans Man) </td>
+   <td style="text-align:left;"> Right-handed </td>
+   <td style="text-align:left;"> White </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> United Kingdom </td>
+   <td style="text-align:left;"> Ireland </td>
+   <td style="text-align:left;"> English </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Full-Time </td>
+   <td style="text-align:left;"> Yes </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:left;"> Pass </td>
+   <td style="text-align:left;"> high </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+</tbody>
+</table>
+</div>
+</body></html>

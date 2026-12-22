@@ -1,0 +1,4548 @@
+<html><head><meta charset="UTF-8">
+<title>Data type validation: practice</title>
+<style>
+body { font-family: -apple-system, Segoe UI, Helvetica, Arial, sans-serif;
+       max-width: 1100px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+h1 { border-bottom: 2px solid #333; padding-bottom: 0.3rem; }
+h2 { margin-top: 2rem; color: #333; }
+table { border-collapse: separate; border-spacing: 0; margin: 0.5rem 0 1.5rem; font-size: 0.9rem; }
+th, td { border: 1px solid #ddd; padding: 4px 10px; text-align: left; white-space: nowrap; }
+tbody tr:nth-child(even) { background: #f6f6f6; }
+tbody tr:hover { background: #eef4fb; }
+.scroll-x { overflow: auto; max-height: 20rem; border: 1px solid #ddd; margin-bottom: 1.5rem; }
+.scroll-x table { margin: 0; border: none; }
+.scroll-x thead th,
+.scroll-x thead td { position: sticky; z-index: 3; }
+.scroll-x thead tr:nth-child(1) th { top: 0; background: #333; color: #fff; }
+.scroll-x thead tr:nth-child(2) td { top: 2em; background: #e2e6ea; }
+.scroll-x thead tr:nth-child(3) td { top: 4em; background: #e2e6ea; }
+.meta-row { background: #e2e6ea !important; font-style: italic; }
+</style></head><body>
+<h1>Data type validation: practice</h1>
+<h2>Data (300 rows)</h2>
+<div class="scroll-x">
+<table>
+ <thead>
+  <tr>
+   <th style="text-align:left;"> prolific_id </th>
+   <th style="text-align:right;"> trial </th>
+   <th style="text-align:right;"> practice_pair </th>
+   <th style="text-align:left;"> category </th>
+   <th style="text-align:left;"> positive_side </th>
+   <th style="text-align:left;"> left_image </th>
+   <th style="text-align:left;"> right_image </th>
+   <th style="text-align:left;"> responded </th>
+   <th style="text-align:left;"> choice </th>
+   <th style="text-align:left;"> chosen_image </th>
+   <th style="text-align:right;"> rt </th>
+   <th style="text-align:left;"> window_status </th>
+   <th style="text-align:right;"> window_left_ms </th>
+  </tr>
+ <tr class="meta-row"><td>factor</td><td>integer</td><td>integer</td><td>factor</td><td>factor</td><td>character</td><td>character</td><td>logical</td><td>factor</td><td>character</td><td>numeric</td><td>factor</td><td>numeric</td></tr>
+<tr class="meta-row"><td>50 distinct values</td><td>[1 to 6]</td><td>[1 to 6]</td><td>Animals, Faces, Landscapes, Objects, People</td><td>left, right</td><td>12 distinct values</td><td>12 distinct values</td><td>FALSE, TRUE</td><td>left, right</td><td>12 distinct values</td><td>[626 to 8943]</td><td>left, ok</td><td>[0 to 10006]</td></tr>
+</thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> 57b345d276b2ea0001c988bc </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 2223 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 57b345d276b2ea0001c988bc </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:right;"> 5171 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 57b345d276b2ea0001c988bc </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 4034 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 57b345d276b2ea0001c988bc </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 4150 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 57b345d276b2ea0001c988bc </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 2994 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 57b345d276b2ea0001c988bc </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 3950 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 5af1c4dfaec2b600010a96c9 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 2089 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 5af1c4dfaec2b600010a96c9 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 2615 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 5af1c4dfaec2b600010a96c9 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 2828 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 5af1c4dfaec2b600010a96c9 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 4079 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 5af1c4dfaec2b600010a96c9 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 2706 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 5af1c4dfaec2b600010a96c9 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 2543 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 5f46c67a25a21808e955969a </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 2268 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 5f46c67a25a21808e955969a </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 3139 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 5f46c67a25a21808e955969a </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 2346 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 5f46c67a25a21808e955969a </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 2451 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 5f46c67a25a21808e955969a </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 2667 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 5f46c67a25a21808e955969a </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 1817 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 653129416eb74adb10bb7c42 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 1284 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 653129416eb74adb10bb7c42 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 1948 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 653129416eb74adb10bb7c42 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 2295 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 653129416eb74adb10bb7c42 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 1570 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 653129416eb74adb10bb7c42 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 1109 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 653129416eb74adb10bb7c42 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 991 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6658b4ae84cb793eeaa040b1 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 1712 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6658b4ae84cb793eeaa040b1 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 2642 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6658b4ae84cb793eeaa040b1 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 1946 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6658b4ae84cb793eeaa040b1 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 7530 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6658b4ae84cb793eeaa040b1 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 3171 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6658b4ae84cb793eeaa040b1 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 3788 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 66854a3fe3ee6c65ff1c3952 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 2470 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 66854a3fe3ee6c65ff1c3952 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 2748 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 66854a3fe3ee6c65ff1c3952 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 1636 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 66854a3fe3ee6c65ff1c3952 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 3824 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 66854a3fe3ee6c65ff1c3952 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 2494 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 66854a3fe3ee6c65ff1c3952 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 2799 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 67894e51fef93dd9d83fb204 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 3675 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 67894e51fef93dd9d83fb204 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 3472 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 67894e51fef93dd9d83fb204 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 3165 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 67894e51fef93dd9d83fb204 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 4899 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 67894e51fef93dd9d83fb204 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 2149 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 67894e51fef93dd9d83fb204 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 2435 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 67d0971411da4a743278e0e5 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 4290 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 67d0971411da4a743278e0e5 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 3073 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 67d0971411da4a743278e0e5 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> FALSE </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:right;">  </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 67d0971411da4a743278e0e5 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> FALSE </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:right;">  </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:right;"> 10006 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 67d0971411da4a743278e0e5 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> FALSE </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:right;">  </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:right;"> 9218 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 67d0971411da4a743278e0e5 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 2789 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69177143d6297ce570f124ec </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 1016 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69177143d6297ce570f124ec </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 1007 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69177143d6297ce570f124ec </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 1799 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69177143d6297ce570f124ec </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 887 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69177143d6297ce570f124ec </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 1219 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69177143d6297ce570f124ec </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 1533 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6998153b1d28ff630545fa88 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 1039 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6998153b1d28ff630545fa88 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:right;"> 1226 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6998153b1d28ff630545fa88 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:right;"> 1428 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6998153b1d28ff630545fa88 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 1535 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6998153b1d28ff630545fa88 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 1806 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6998153b1d28ff630545fa88 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 1165 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69c9bf858933c0f904fdc224 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 829 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69c9bf858933c0f904fdc224 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 892 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69c9bf858933c0f904fdc224 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 688 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69c9bf858933c0f904fdc224 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 626 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69c9bf858933c0f904fdc224 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:right;"> 700 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69c9bf858933c0f904fdc224 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 872 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69e8b29dc4b30b861d3a0b5d </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 3391 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69e8b29dc4b30b861d3a0b5d </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 2818 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69e8b29dc4b30b861d3a0b5d </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 1682 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69e8b29dc4b30b861d3a0b5d </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 1095 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69e8b29dc4b30b861d3a0b5d </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 1759 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69e8b29dc4b30b861d3a0b5d </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 1547 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69f74c1bb1e5fc5a69ea0121 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 4505 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69f74c1bb1e5fc5a69ea0121 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 5293 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69f74c1bb1e5fc5a69ea0121 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 5039 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69f74c1bb1e5fc5a69ea0121 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 3191 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69f74c1bb1e5fc5a69ea0121 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 3156 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69f74c1bb1e5fc5a69ea0121 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 3297 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69fcb733a359eaeff49f1730 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 1977 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69fcb733a359eaeff49f1730 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 1880 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69fcb733a359eaeff49f1730 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 2097 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69fcb733a359eaeff49f1730 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:right;"> 2000 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69fcb733a359eaeff49f1730 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 3545 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69fcb733a359eaeff49f1730 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 2678 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a04ba68fd3445051e826000 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 2714 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a04ba68fd3445051e826000 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 1643 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a04ba68fd3445051e826000 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 4422 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a04ba68fd3445051e826000 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 3669 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a04ba68fd3445051e826000 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 2148 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a04ba68fd3445051e826000 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 1699 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a106b5d33b08b727cb82c65 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 1276 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a106b5d33b08b727cb82c65 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 2080 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a106b5d33b08b727cb82c65 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 2988 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a106b5d33b08b727cb82c65 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 4552 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a106b5d33b08b727cb82c65 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 3639 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a106b5d33b08b727cb82c65 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 6593 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a1759a83da9f4ed875b332d </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 2746 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a1759a83da9f4ed875b332d </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 1733 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a1759a83da9f4ed875b332d </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 2556 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a1759a83da9f4ed875b332d </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:right;"> 2433 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a1759a83da9f4ed875b332d </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 3173 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a1759a83da9f4ed875b332d </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 3481 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a19b14498b3d36bccc467cb </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 3740 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a19b14498b3d36bccc467cb </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 3046 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a19b14498b3d36bccc467cb </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 3658 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a19b14498b3d36bccc467cb </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 4886 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a19b14498b3d36bccc467cb </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 2386 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a19b14498b3d36bccc467cb </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:right;"> 2220 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6ab08c18e7bd79ec1b1a5bba </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 2273 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6ab08c18e7bd79ec1b1a5bba </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 1680 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6ab08c18e7bd79ec1b1a5bba </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 2449 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6ab08c18e7bd79ec1b1a5bba </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 2797 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6ab08c18e7bd79ec1b1a5bba </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 2347 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6ab08c18e7bd79ec1b1a5bba </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 1482 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6ada36c9b7d067938d00f59f </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 1261 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6ada36c9b7d067938d00f59f </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 2258 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6ada36c9b7d067938d00f59f </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 2174 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6ada36c9b7d067938d00f59f </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 2997 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6ada36c9b7d067938d00f59f </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 3540 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6ada36c9b7d067938d00f59f </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 2115 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6adb5966d9ba8e133249bf48 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 2915 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6adb5966d9ba8e133249bf48 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 2196 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6adb5966d9ba8e133249bf48 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 2547 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6adb5966d9ba8e133249bf48 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 3430 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6adb5966d9ba8e133249bf48 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 1627 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6adb5966d9ba8e133249bf48 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 1975 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6aef9012eaf98b64b1037add </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 2025 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6aef9012eaf98b64b1037add </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 1719 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6aef9012eaf98b64b1037add </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 1066 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6aef9012eaf98b64b1037add </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 1815 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6aef9012eaf98b64b1037add </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 4928 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6aef9012eaf98b64b1037add </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 2681 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af44a4622cbd3020d3ecbc8 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 1640 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af44a4622cbd3020d3ecbc8 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 1340 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af44a4622cbd3020d3ecbc8 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 1359 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af44a4622cbd3020d3ecbc8 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 2287 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af44a4622cbd3020d3ecbc8 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 1280 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af44a4622cbd3020d3ecbc8 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 1495 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af63823ff3a20e94db86d54 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 2407 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af63823ff3a20e94db86d54 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 1532 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af63823ff3a20e94db86d54 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 1359 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af63823ff3a20e94db86d54 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 2293 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af63823ff3a20e94db86d54 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 2120 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af63823ff3a20e94db86d54 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 1726 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af8833b893cb3293e7a2230 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 3092 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af8833b893cb3293e7a2230 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 4698 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af8833b893cb3293e7a2230 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 4865 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af8833b893cb3293e7a2230 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:right;"> 6361 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af8833b893cb3293e7a2230 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 2385 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af8833b893cb3293e7a2230 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:right;"> 6987 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afb20d703cb9f9a358d4aca </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 2101 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afb20d703cb9f9a358d4aca </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:right;"> 2391 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afb20d703cb9f9a358d4aca </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 3000 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afb20d703cb9f9a358d4aca </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 6968 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afb20d703cb9f9a358d4aca </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 2990 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afb20d703cb9f9a358d4aca </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 4183 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afb4a7613dfd9803268c182 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 2310 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afb4a7613dfd9803268c182 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 1131 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afb4a7613dfd9803268c182 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 4086 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afb4a7613dfd9803268c182 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 2555 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afb4a7613dfd9803268c182 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 2312 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afb4a7613dfd9803268c182 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 1402 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afc26995c8bc20cda104692 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:right;"> 4477 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afc26995c8bc20cda104692 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 2637 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afc26995c8bc20cda104692 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 2171 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afc26995c8bc20cda104692 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 3296 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afc26995c8bc20cda104692 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 3979 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afc26995c8bc20cda104692 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 5469 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afd7ac2f3c47f0e5c49ee9d </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 1845 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afd7ac2f3c47f0e5c49ee9d </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 2669 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afd7ac2f3c47f0e5c49ee9d </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 2219 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afd7ac2f3c47f0e5c49ee9d </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 1636 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afd7ac2f3c47f0e5c49ee9d </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 2855 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afd7ac2f3c47f0e5c49ee9d </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 3916 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afdad40f7132ba20194f2e0 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 2785 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afdad40f7132ba20194f2e0 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 3842 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afdad40f7132ba20194f2e0 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 2549 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afdad40f7132ba20194f2e0 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 2521 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afdad40f7132ba20194f2e0 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 2019 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afdad40f7132ba20194f2e0 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 8373 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afddd494af60cb244070089 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:right;"> 1867 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afddd494af60cb244070089 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 2466 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afddd494af60cb244070089 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 1706 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afddd494af60cb244070089 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 4237 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afddd494af60cb244070089 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 5550 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afddd494af60cb244070089 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 2992 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afe4c7b058ae6e68d075a1f </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 1951 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afe4c7b058ae6e68d075a1f </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 4212 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afe4c7b058ae6e68d075a1f </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 2421 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afe4c7b058ae6e68d075a1f </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 2515 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afe4c7b058ae6e68d075a1f </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 1633 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afe4c7b058ae6e68d075a1f </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 2651 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afee53a55ed97ea253904f8 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 1629 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afee53a55ed97ea253904f8 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:right;"> 3667 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afee53a55ed97ea253904f8 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 2103 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afee53a55ed97ea253904f8 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 4009 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afee53a55ed97ea253904f8 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 2237 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afee53a55ed97ea253904f8 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 3490 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b001e1bb5bda3146db8bc24 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 1835 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b001e1bb5bda3146db8bc24 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 2521 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b001e1bb5bda3146db8bc24 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 3852 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b001e1bb5bda3146db8bc24 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:right;"> 5107 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b001e1bb5bda3146db8bc24 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 3488 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b001e1bb5bda3146db8bc24 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:right;"> 4205 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0552ff560ceedfd18359c3 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 1574 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0552ff560ceedfd18359c3 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 1359 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0552ff560ceedfd18359c3 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 1768 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0552ff560ceedfd18359c3 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 4311 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0552ff560ceedfd18359c3 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 2210 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0552ff560ceedfd18359c3 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 1624 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b057f1ad2f5bf48fc37adc0 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 3376 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b057f1ad2f5bf48fc37adc0 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 2250 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b057f1ad2f5bf48fc37adc0 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 2226 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b057f1ad2f5bf48fc37adc0 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 3433 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b057f1ad2f5bf48fc37adc0 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 3196 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b057f1ad2f5bf48fc37adc0 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 3027 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b05fb1d364ca2cbe78d7f21 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 1578 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b05fb1d364ca2cbe78d7f21 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 1856 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b05fb1d364ca2cbe78d7f21 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 2215 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b05fb1d364ca2cbe78d7f21 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 2099 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b05fb1d364ca2cbe78d7f21 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 1905 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b05fb1d364ca2cbe78d7f21 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 1452 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b06c51509cacd4312a2ddf5 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> FALSE </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:right;">  </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b06c51509cacd4312a2ddf5 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> FALSE </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:right;">  </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b06c51509cacd4312a2ddf5 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> FALSE </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:right;">  </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b06c51509cacd4312a2ddf5 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> FALSE </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:right;">  </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b06c51509cacd4312a2ddf5 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> FALSE </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:right;">  </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b06c51509cacd4312a2ddf5 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> FALSE </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:right;">  </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0809cc739891ebc052363f </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 3206 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0809cc739891ebc052363f </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 2065 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0809cc739891ebc052363f </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 4124 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0809cc739891ebc052363f </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 996 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0809cc739891ebc052363f </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 2120 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0809cc739891ebc052363f </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:right;"> 3271 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b086c1099d411e0e17ab4a9 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> FALSE </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:right;">  </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b086c1099d411e0e17ab4a9 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> FALSE </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:right;">  </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b086c1099d411e0e17ab4a9 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> FALSE </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:right;">  </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b086c1099d411e0e17ab4a9 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> FALSE </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:right;">  </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b086c1099d411e0e17ab4a9 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> FALSE </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:right;">  </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b086c1099d411e0e17ab4a9 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> FALSE </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:left;">  </td>
+   <td style="text-align:right;">  </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0895b99e2d6387826e9900 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 1977 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0895b99e2d6387826e9900 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 2974 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0895b99e2d6387826e9900 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 2412 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0895b99e2d6387826e9900 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 1992 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0895b99e2d6387826e9900 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 1710 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0895b99e2d6387826e9900 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 2002 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0ab2966cbaf61610dfa26b </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 8943 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0ab2966cbaf61610dfa26b </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 4414 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0ab2966cbaf61610dfa26b </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 3283 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0ab2966cbaf61610dfa26b </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 4022 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0ab2966cbaf61610dfa26b </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 7962 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0ab2966cbaf61610dfa26b </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:right;"> 3466 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1350fab412a01f28d9f383 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 1256 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1350fab412a01f28d9f383 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:right;"> 1677 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1350fab412a01f28d9f383 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 1614 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1350fab412a01f28d9f383 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 1011 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1350fab412a01f28d9f383 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 1046 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1350fab412a01f28d9f383 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 912 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b169af34ef430088008dc67 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 1876 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b169af34ef430088008dc67 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 2614 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b169af34ef430088008dc67 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 2679 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b169af34ef430088008dc67 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:right;"> 2575 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b169af34ef430088008dc67 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 3290 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b169af34ef430088008dc67 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 2153 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b17df945376cd13e912e5c4 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 1120 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b17df945376cd13e912e5c4 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 2230 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b17df945376cd13e912e5c4 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 1569 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b17df945376cd13e912e5c4 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 1904 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b17df945376cd13e912e5c4 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:right;"> 2596 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b17df945376cd13e912e5c4 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 2190 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1a9a155b075c1e1bcccdaf </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 3405 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1a9a155b075c1e1bcccdaf </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 1768 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1a9a155b075c1e1bcccdaf </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 2579 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1a9a155b075c1e1bcccdaf </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 2240 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1a9a155b075c1e1bcccdaf </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 3114 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1a9a155b075c1e1bcccdaf </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 3635 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1ad9f06058cf0e620c257b </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 1853 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1ad9f06058cf0e620c257b </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 3857 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1ad9f06058cf0e620c257b </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 2429 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1ad9f06058cf0e620c257b </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 2352 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1ad9f06058cf0e620c257b </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 2399 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1ad9f06058cf0e620c257b </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:right;"> 5228 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b202e5732cf3deb56f2c068 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:right;"> 5726 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b202e5732cf3deb56f2c068 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 4610 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b202e5732cf3deb56f2c068 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 2950 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b202e5732cf3deb56f2c068 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 1842 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b202e5732cf3deb56f2c068 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 1318 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b202e5732cf3deb56f2c068 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 1607 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b22a1953fe1c26932f4e296 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 1740 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b22a1953fe1c26932f4e296 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 1691 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b22a1953fe1c26932f4e296 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 1057 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b22a1953fe1c26932f4e296 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:right;"> 3487 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b22a1953fe1c26932f4e296 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 1993 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b22a1953fe1c26932f4e296 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 2008 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b22a223965659226b7c6c11 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Faces </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_142_h </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> Faces_184_h </td>
+   <td style="text-align:right;"> 1204 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b22a223965659226b7c6c11 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:left;"> Objects_106_v </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_043_h </td>
+   <td style="text-align:right;"> 2410 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b22a223965659226b7c6c11 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Landscapes </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:left;"> Landscapes_156_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Landscapes_071_h </td>
+   <td style="text-align:right;"> 1444 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b22a223965659226b7c6c11 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Animals </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:left;"> Animals_143_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Animals_104_h </td>
+   <td style="text-align:right;"> 1529 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b22a223965659226b7c6c11 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> People </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> People_093_h </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> right </td>
+   <td style="text-align:left;"> People_032_h </td>
+   <td style="text-align:right;"> 1689 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b22a223965659226b7c6c11 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:left;"> Objects </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:left;"> Objects_122_h </td>
+   <td style="text-align:left;"> TRUE </td>
+   <td style="text-align:left;"> left </td>
+   <td style="text-align:left;"> Objects_058_h </td>
+   <td style="text-align:right;"> 2257 </td>
+   <td style="text-align:left;"> ok </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
+</tbody>
+</table>
+</div>
+</body></html>

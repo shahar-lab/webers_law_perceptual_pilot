@@ -1,0 +1,645 @@
+<html><head><meta charset="UTF-8">
+<title>Data type validation: session</title>
+<style>
+body { font-family: -apple-system, Segoe UI, Helvetica, Arial, sans-serif;
+       max-width: 1100px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+h1 { border-bottom: 2px solid #333; padding-bottom: 0.3rem; }
+h2 { margin-top: 2rem; color: #333; }
+table { border-collapse: separate; border-spacing: 0; margin: 0.5rem 0 1.5rem; font-size: 0.9rem; }
+th, td { border: 1px solid #ddd; padding: 4px 10px; text-align: left; white-space: nowrap; }
+tbody tr:nth-child(even) { background: #f6f6f6; }
+tbody tr:hover { background: #eef4fb; }
+.scroll-x { overflow: auto; max-height: 20rem; border: 1px solid #ddd; margin-bottom: 1.5rem; }
+.scroll-x table { margin: 0; border: none; }
+.scroll-x thead th,
+.scroll-x thead td { position: sticky; z-index: 3; }
+.scroll-x thead tr:nth-child(1) th { top: 0; background: #333; color: #fff; }
+.scroll-x thead tr:nth-child(2) td { top: 2em; background: #e2e6ea; }
+.scroll-x thead tr:nth-child(3) td { top: 4em; background: #e2e6ea; }
+.meta-row { background: #e2e6ea !important; font-style: italic; }
+</style></head><body>
+<h1>Data type validation: session</h1>
+<h2>Data (50 rows)</h2>
+<div class="scroll-x">
+<table>
+ <thead>
+  <tr>
+   <th style="text-align:left;"> prolific_id </th>
+   <th style="text-align:left;"> pavlovia_id </th>
+   <th style="text-align:left;"> pavlovia_session </th>
+   <th style="text-align:left;"> prolific_session_id </th>
+   <th style="text-align:left;"> condition </th>
+   <th style="text-align:right;"> screen_w </th>
+   <th style="text-align:right;"> screen_h </th>
+   <th style="text-align:left;"> started_at </th>
+   <th style="text-align:left;"> session_duration </th>
+   <th style="text-align:left;"> consent_given </th>
+  </tr>
+ <tr class="meta-row"><td>factor</td><td>character</td><td>character</td><td>character</td><td>factor</td><td>integer</td><td>integer</td><td>POSIXct</td><td>hms</td><td>logical</td></tr>
+<tr class="meta-row"><td>50 distinct values</td><td>50 distinct values</td><td>50 distinct values</td><td>50 distinct values</td><td>perception</td><td>[841 to 2560]</td><td>[720 to 1869]</td><td>50 distinct values</td><td>47 distinct values</td><td>TRUE</td></tr>
+</thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> 57b345d276b2ea0001c988bc </td>
+   <td style="text-align:left;"> bkt63tdd </td>
+   <td style="text-align:left;"> qh3jc2ag </td>
+   <td style="text-align:left;"> 6b297d319cb3a835e9698d96 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1536 </td>
+   <td style="text-align:right;"> 864 </td>
+   <td style="text-align:left;"> 2026-12-21 19:23:49 </td>
+   <td style="text-align:left;"> 00:32:06 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 5af1c4dfaec2b600010a96c9 </td>
+   <td style="text-align:left;"> yvek0yha </td>
+   <td style="text-align:left;"> oh3xk761 </td>
+   <td style="text-align:left;"> 6b2994c64b390504f43face1 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1536 </td>
+   <td style="text-align:right;"> 960 </td>
+   <td style="text-align:left;"> 2026-12-21 21:06:43 </td>
+   <td style="text-align:left;"> 00:36:11 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 5f46c67a25a21808e955969a </td>
+   <td style="text-align:left;"> 6wpxvl3w </td>
+   <td style="text-align:left;"> ga05anaa </td>
+   <td style="text-align:left;"> 6b297d3037b0c4d1de6813a8 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1920 </td>
+   <td style="text-align:right;"> 1080 </td>
+   <td style="text-align:left;"> 2026-12-21 19:26:21 </td>
+   <td style="text-align:left;"> 00:36:59 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 653129416eb74adb10bb7c42 </td>
+   <td style="text-align:left;"> 9mrn8ows </td>
+   <td style="text-align:left;"> 42tfc2ta </td>
+   <td style="text-align:left;"> 6b299cf00182729de12bee8d </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1920 </td>
+   <td style="text-align:right;"> 1080 </td>
+   <td style="text-align:left;"> 2026-12-21 21:42:49 </td>
+   <td style="text-align:left;"> 00:34:27 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6658b4ae84cb793eeaa040b1 </td>
+   <td style="text-align:left;"> 9o07zw5u </td>
+   <td style="text-align:left;"> 2ttzdu2z </td>
+   <td style="text-align:left;"> 6b297d1fbc832943f86b94b6 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1440 </td>
+   <td style="text-align:right;"> 900 </td>
+   <td style="text-align:left;"> 2026-12-21 19:26:32 </td>
+   <td style="text-align:left;"> 00:33:59 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 66854a3fe3ee6c65ff1c3952 </td>
+   <td style="text-align:left;"> g7auh34k </td>
+   <td style="text-align:left;"> obckph60 </td>
+   <td style="text-align:left;"> 6b297d064923030d65406dda </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1920 </td>
+   <td style="text-align:right;"> 1080 </td>
+   <td style="text-align:left;"> 2026-12-21 19:25:43 </td>
+   <td style="text-align:left;"> 00:33:40 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 67894e51fef93dd9d83fb204 </td>
+   <td style="text-align:left;"> caaun5gj </td>
+   <td style="text-align:left;"> xl537xle </td>
+   <td style="text-align:left;"> 6b297d1a788cb6ad71a298ca </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1920 </td>
+   <td style="text-align:right;"> 1080 </td>
+   <td style="text-align:left;"> 2026-12-21 19:25:49 </td>
+   <td style="text-align:left;"> 00:32:04 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 67d0971411da4a743278e0e5 </td>
+   <td style="text-align:left;"> fb8xpayo </td>
+   <td style="text-align:left;"> 3g08zdrg </td>
+   <td style="text-align:left;"> 6b299db53e05c6c57e31af73 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1920 </td>
+   <td style="text-align:right;"> 1080 </td>
+   <td style="text-align:left;"> 2026-12-21 21:45:34 </td>
+   <td style="text-align:left;"> 00:34:19 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69177143d6297ce570f124ec </td>
+   <td style="text-align:left;"> k83e69b1 </td>
+   <td style="text-align:left;"> gpxyg141 </td>
+   <td style="text-align:left;"> 6b2997dd1f2954c102a6aeba </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1440 </td>
+   <td style="text-align:right;"> 900 </td>
+   <td style="text-align:left;"> 2026-12-21 21:19:56 </td>
+   <td style="text-align:left;"> 00:31:50 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6998153b1d28ff630545fa88 </td>
+   <td style="text-align:left;"> l9fpe6l2 </td>
+   <td style="text-align:left;"> glsxz0c4 </td>
+   <td style="text-align:left;"> 6b297cddaf06932aa4287bee </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1280 </td>
+   <td style="text-align:right;"> 720 </td>
+   <td style="text-align:left;"> 2026-12-21 19:26:45 </td>
+   <td style="text-align:left;"> 00:31:28 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69c9bf858933c0f904fdc224 </td>
+   <td style="text-align:left;"> nu2odf46 </td>
+   <td style="text-align:left;"> 4fksdtls </td>
+   <td style="text-align:left;"> 6b297d2fa0a26b4bb7a77014 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 2560 </td>
+   <td style="text-align:right;"> 1440 </td>
+   <td style="text-align:left;"> 2026-12-21 19:29:27 </td>
+   <td style="text-align:left;"> 00:32:56 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69e8b29dc4b30b861d3a0b5d </td>
+   <td style="text-align:left;"> r9g2ujb2 </td>
+   <td style="text-align:left;"> vum5m8hd </td>
+   <td style="text-align:left;"> 6b299b237023f820cddc0824 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 841 </td>
+   <td style="text-align:right;"> 1869 </td>
+   <td style="text-align:left;"> 2026-12-21 21:35:14 </td>
+   <td style="text-align:left;"> 00:33:33 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69f74c1bb1e5fc5a69ea0121 </td>
+   <td style="text-align:left;"> j2cptohu </td>
+   <td style="text-align:left;"> ydfqlomj </td>
+   <td style="text-align:left;"> 6b2994c431c5f98c074f3d78 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1600 </td>
+   <td style="text-align:right;"> 900 </td>
+   <td style="text-align:left;"> 2026-12-21 21:12:00 </td>
+   <td style="text-align:left;"> 00:36:14 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69fcb733a359eaeff49f1730 </td>
+   <td style="text-align:left;"> 3ps4gybs </td>
+   <td style="text-align:left;"> pow3blq2 </td>
+   <td style="text-align:left;"> 6b297cdf6da20fea0c50084a </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1366 </td>
+   <td style="text-align:right;"> 768 </td>
+   <td style="text-align:left;"> 2026-12-21 19:25:26 </td>
+   <td style="text-align:left;"> 00:35:46 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a04ba68fd3445051e826000 </td>
+   <td style="text-align:left;"> yekos6le </td>
+   <td style="text-align:left;"> xk0mhft4 </td>
+   <td style="text-align:left;"> 6b297cfacae856f363d7197a </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1920 </td>
+   <td style="text-align:right;"> 1080 </td>
+   <td style="text-align:left;"> 2026-12-21 19:25:59 </td>
+   <td style="text-align:left;"> 00:41:36 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a106b5d33b08b727cb82c65 </td>
+   <td style="text-align:left;"> ywb1qhc1 </td>
+   <td style="text-align:left;"> n3l6taz8 </td>
+   <td style="text-align:left;"> 6b297ce591f3e78b08ff7ef7 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1710 </td>
+   <td style="text-align:right;"> 1107 </td>
+   <td style="text-align:left;"> 2026-12-21 19:24:51 </td>
+   <td style="text-align:left;"> 00:31:33 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a1759a83da9f4ed875b332d </td>
+   <td style="text-align:left;"> ncz6tqzj </td>
+   <td style="text-align:left;"> xgk89fud </td>
+   <td style="text-align:left;"> 6b299e93216d372d85abfc93 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1366 </td>
+   <td style="text-align:right;"> 768 </td>
+   <td style="text-align:left;"> 2026-12-21 21:49:31 </td>
+   <td style="text-align:left;"> 00:36:52 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a19b14498b3d36bccc467cb </td>
+   <td style="text-align:left;"> xuj4ap0z </td>
+   <td style="text-align:left;"> 9kho87dn </td>
+   <td style="text-align:left;"> 6b297d0780aac2340b5de0f5 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1920 </td>
+   <td style="text-align:right;"> 1200 </td>
+   <td style="text-align:left;"> 2026-12-21 19:25:51 </td>
+   <td style="text-align:left;"> 00:34:37 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6ab08c18e7bd79ec1b1a5bba </td>
+   <td style="text-align:left;"> vp4zw05e </td>
+   <td style="text-align:left;"> 118rttdr </td>
+   <td style="text-align:left;"> 6b29956aa583cb85b4f11fb6 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1536 </td>
+   <td style="text-align:right;"> 960 </td>
+   <td style="text-align:left;"> 2026-12-21 21:09:27 </td>
+   <td style="text-align:left;"> 00:31:09 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6ada36c9b7d067938d00f59f </td>
+   <td style="text-align:left;"> ab7ws6od </td>
+   <td style="text-align:left;"> tp8cgtz7 </td>
+   <td style="text-align:left;"> 6b298ba7dad6cb1b74ebf463 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1536 </td>
+   <td style="text-align:right;"> 864 </td>
+   <td style="text-align:left;"> 2026-12-21 20:28:38 </td>
+   <td style="text-align:left;"> 00:36:07 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6adb5966d9ba8e133249bf48 </td>
+   <td style="text-align:left;"> ov33vrfw </td>
+   <td style="text-align:left;"> lo0exwfr </td>
+   <td style="text-align:left;"> 6b297cfff56369a77626c283 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1280 </td>
+   <td style="text-align:right;"> 800 </td>
+   <td style="text-align:left;"> 2026-12-21 19:24:50 </td>
+   <td style="text-align:left;"> 00:32:37 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6aef9012eaf98b64b1037add </td>
+   <td style="text-align:left;"> 51l9wcx5 </td>
+   <td style="text-align:left;"> j8bojbe7 </td>
+   <td style="text-align:left;"> 6b298a0d2c8b03c0517c6680 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1920 </td>
+   <td style="text-align:right;"> 1080 </td>
+   <td style="text-align:left;"> 2026-12-21 20:21:00 </td>
+   <td style="text-align:left;"> 00:38:55 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af44a4622cbd3020d3ecbc8 </td>
+   <td style="text-align:left;"> xjk5huot </td>
+   <td style="text-align:left;"> z970l0wj </td>
+   <td style="text-align:left;"> 6b299e43f8ad275f5882e485 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1596 </td>
+   <td style="text-align:right;"> 997 </td>
+   <td style="text-align:left;"> 2026-12-21 21:47:27 </td>
+   <td style="text-align:left;"> 00:36:27 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af63823ff3a20e94db86d54 </td>
+   <td style="text-align:left;"> lh44rbee </td>
+   <td style="text-align:left;"> 7hkqq22f </td>
+   <td style="text-align:left;"> 6b297eaab1dd73a2bdec3a5b </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1280 </td>
+   <td style="text-align:right;"> 720 </td>
+   <td style="text-align:left;"> 2026-12-21 19:33:57 </td>
+   <td style="text-align:left;"> 00:42:56 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af8833b893cb3293e7a2230 </td>
+   <td style="text-align:left;"> 084w8lvr </td>
+   <td style="text-align:left;"> 5kdb6jbp </td>
+   <td style="text-align:left;"> 6b297cf64e8fddc8bf17ce6e </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1280 </td>
+   <td style="text-align:right;"> 720 </td>
+   <td style="text-align:left;"> 2026-12-21 19:25:04 </td>
+   <td style="text-align:left;"> 00:33:56 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afb20d703cb9f9a358d4aca </td>
+   <td style="text-align:left;"> 05zskj2m </td>
+   <td style="text-align:left;"> auh4v7q3 </td>
+   <td style="text-align:left;"> 6b29983fba2c94b5f00d3458 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1366 </td>
+   <td style="text-align:right;"> 768 </td>
+   <td style="text-align:left;"> 2026-12-21 21:22:26 </td>
+   <td style="text-align:left;"> 00:36:53 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afb4a7613dfd9803268c182 </td>
+   <td style="text-align:left;"> qudhfmlz </td>
+   <td style="text-align:left;"> 8415ffj3 </td>
+   <td style="text-align:left;"> 6b29a03339c3c250fb3d0359 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1280 </td>
+   <td style="text-align:right;"> 720 </td>
+   <td style="text-align:left;"> 2026-12-21 21:55:55 </td>
+   <td style="text-align:left;"> 00:35:50 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afc26995c8bc20cda104692 </td>
+   <td style="text-align:left;"> sq1vfo9j </td>
+   <td style="text-align:left;"> q237bonl </td>
+   <td style="text-align:left;"> 6b299db615156aa18301abbb </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1280 </td>
+   <td style="text-align:right;"> 800 </td>
+   <td style="text-align:left;"> 2026-12-21 21:44:59 </td>
+   <td style="text-align:left;"> 00:36:31 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afd7ac2f3c47f0e5c49ee9d </td>
+   <td style="text-align:left;"> rowht8rd </td>
+   <td style="text-align:left;"> o9jru3pz </td>
+   <td style="text-align:left;"> 6b297cf52e97284fe95a8891 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1536 </td>
+   <td style="text-align:right;"> 864 </td>
+   <td style="text-align:left;"> 2026-12-21 19:25:34 </td>
+   <td style="text-align:left;"> 00:33:06 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afdad40f7132ba20194f2e0 </td>
+   <td style="text-align:left;"> dh7gpy2q </td>
+   <td style="text-align:left;"> zxcu1xw8 </td>
+   <td style="text-align:left;"> 6b293b9cd05b202ae9d3a60e </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1366 </td>
+   <td style="text-align:right;"> 768 </td>
+   <td style="text-align:left;"> 2026-12-21 14:47:01 </td>
+   <td style="text-align:left;"> 00:32:36 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afddd494af60cb244070089 </td>
+   <td style="text-align:left;"> 5lfw70e9 </td>
+   <td style="text-align:left;"> 2jqh5dsa </td>
+   <td style="text-align:left;"> 6b297d0690a3b4b4222e9653 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1280 </td>
+   <td style="text-align:right;"> 720 </td>
+   <td style="text-align:left;"> 2026-12-21 19:26:30 </td>
+   <td style="text-align:left;"> 00:35:18 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afe4c7b058ae6e68d075a1f </td>
+   <td style="text-align:left;"> bqgd1ds9 </td>
+   <td style="text-align:left;"> qvn7acaz </td>
+   <td style="text-align:left;"> 6b297d2632131dcd140fb033 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1920 </td>
+   <td style="text-align:right;"> 1080 </td>
+   <td style="text-align:left;"> 2026-12-21 19:26:03 </td>
+   <td style="text-align:left;"> 00:34:53 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afee53a55ed97ea253904f8 </td>
+   <td style="text-align:left;"> esfpwhp2 </td>
+   <td style="text-align:left;"> ntsxoyrp </td>
+   <td style="text-align:left;"> 6b299b2dbedcae63965d5289 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1280 </td>
+   <td style="text-align:right;"> 720 </td>
+   <td style="text-align:left;"> 2026-12-21 21:49:01 </td>
+   <td style="text-align:left;"> 00:32:40 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b001e1bb5bda3146db8bc24 </td>
+   <td style="text-align:left;"> w0aqudbu </td>
+   <td style="text-align:left;"> 2ch4a3yb </td>
+   <td style="text-align:left;"> 6b2997d37f823a7798ae55f0 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1280 </td>
+   <td style="text-align:right;"> 720 </td>
+   <td style="text-align:left;"> 2026-12-21 21:20:16 </td>
+   <td style="text-align:left;"> 00:32:04 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0552ff560ceedfd18359c3 </td>
+   <td style="text-align:left;"> zurvge76 </td>
+   <td style="text-align:left;"> n0d6sf8p </td>
+   <td style="text-align:left;"> 6b297c6cdb17facf50dd98e9 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1710 </td>
+   <td style="text-align:right;"> 1107 </td>
+   <td style="text-align:left;"> 2026-12-21 19:23:00 </td>
+   <td style="text-align:left;"> 00:32:50 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b057f1ad2f5bf48fc37adc0 </td>
+   <td style="text-align:left;"> 53fqodzq </td>
+   <td style="text-align:left;"> v68hwp34 </td>
+   <td style="text-align:left;"> 6b297d17ccee8a125fab6d69 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1536 </td>
+   <td style="text-align:right;"> 864 </td>
+   <td style="text-align:left;"> 2026-12-21 19:26:15 </td>
+   <td style="text-align:left;"> 00:33:17 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b05fb1d364ca2cbe78d7f21 </td>
+   <td style="text-align:left;"> 0sptp2zb </td>
+   <td style="text-align:left;"> tagtok1x </td>
+   <td style="text-align:left;"> 6b297d2bd95ba0c84a493a50 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1536 </td>
+   <td style="text-align:right;"> 864 </td>
+   <td style="text-align:left;"> 2026-12-21 19:27:05 </td>
+   <td style="text-align:left;"> 00:31:52 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b06c51509cacd4312a2ddf5 </td>
+   <td style="text-align:left;"> 8698x3pz </td>
+   <td style="text-align:left;"> lkxnbjgl </td>
+   <td style="text-align:left;"> 6b297d378d2457e099af8974 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1536 </td>
+   <td style="text-align:right;"> 864 </td>
+   <td style="text-align:left;"> 2026-12-21 19:26:47 </td>
+   <td style="text-align:left;"> 00:33:05 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0809cc739891ebc052363f </td>
+   <td style="text-align:left;"> 2x1eg6jk </td>
+   <td style="text-align:left;"> 93358sop </td>
+   <td style="text-align:left;"> 6b2994c3181ea72f85924b74 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1536 </td>
+   <td style="text-align:right;"> 864 </td>
+   <td style="text-align:left;"> 2026-12-21 21:14:26 </td>
+   <td style="text-align:left;"> 00:30:42 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b086c1099d411e0e17ab4a9 </td>
+   <td style="text-align:left;"> d4z3wqhq </td>
+   <td style="text-align:left;"> mormh6dz </td>
+   <td style="text-align:left;"> 6b29966eb4d53fbae2b5d33d </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1536 </td>
+   <td style="text-align:right;"> 864 </td>
+   <td style="text-align:left;"> 2026-12-21 21:16:24 </td>
+   <td style="text-align:left;"> 00:36:49 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0895b99e2d6387826e9900 </td>
+   <td style="text-align:left;"> opalpdwh </td>
+   <td style="text-align:left;"> j6b4nrq6 </td>
+   <td style="text-align:left;"> 6b298afc4267c83e2dd014f8 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1280 </td>
+   <td style="text-align:right;"> 720 </td>
+   <td style="text-align:left;"> 2026-12-21 20:25:22 </td>
+   <td style="text-align:left;"> 00:36:07 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0ab2966cbaf61610dfa26b </td>
+   <td style="text-align:left;"> vnzg5hbu </td>
+   <td style="text-align:left;"> klx749ju </td>
+   <td style="text-align:left;"> 6b297d0584bf8526ff781d87 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1366 </td>
+   <td style="text-align:right;"> 768 </td>
+   <td style="text-align:left;"> 2026-12-21 19:26:07 </td>
+   <td style="text-align:left;"> 00:35:17 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1350fab412a01f28d9f383 </td>
+   <td style="text-align:left;"> o21v2y9n </td>
+   <td style="text-align:left;"> 4y7f9tfm </td>
+   <td style="text-align:left;"> 6b29966f804795268025f747 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1470 </td>
+   <td style="text-align:right;"> 956 </td>
+   <td style="text-align:left;"> 2026-12-21 21:13:55 </td>
+   <td style="text-align:left;"> 00:36:38 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b169af34ef430088008dc67 </td>
+   <td style="text-align:left;"> gjwnd5ha </td>
+   <td style="text-align:left;"> 8rtaxod6 </td>
+   <td style="text-align:left;"> 6b299dad0212255e246f8431 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1280 </td>
+   <td style="text-align:right;"> 720 </td>
+   <td style="text-align:left;"> 2026-12-21 21:45:42 </td>
+   <td style="text-align:left;"> 00:31:48 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b17df945376cd13e912e5c4 </td>
+   <td style="text-align:left;"> tcsa8os4 </td>
+   <td style="text-align:left;"> ro62mart </td>
+   <td style="text-align:left;"> 6b299e368b2a59fc614a4ffc </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1280 </td>
+   <td style="text-align:right;"> 720 </td>
+   <td style="text-align:left;"> 2026-12-21 21:48:49 </td>
+   <td style="text-align:left;"> 00:33:45 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1a9a155b075c1e1bcccdaf </td>
+   <td style="text-align:left;"> j7yg7hyp </td>
+   <td style="text-align:left;"> a40eq2xr </td>
+   <td style="text-align:left;"> 6b2997d878fa446fe01cd04e </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1920 </td>
+   <td style="text-align:right;"> 1080 </td>
+   <td style="text-align:left;"> 2026-12-21 21:20:06 </td>
+   <td style="text-align:left;"> 00:36:06 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1ad9f06058cf0e620c257b </td>
+   <td style="text-align:left;"> mvunbsn1 </td>
+   <td style="text-align:left;"> gabwgmfa </td>
+   <td style="text-align:left;"> 6b29969fe86eb0b77549790e </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1280 </td>
+   <td style="text-align:right;"> 720 </td>
+   <td style="text-align:left;"> 2026-12-21 21:18:05 </td>
+   <td style="text-align:left;"> 00:42:06 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b202e5732cf3deb56f2c068 </td>
+   <td style="text-align:left;"> 1swy15c6 </td>
+   <td style="text-align:left;"> um7k7mdt </td>
+   <td style="text-align:left;"> 6b297d06b9af218c60ecf73a </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1536 </td>
+   <td style="text-align:right;"> 864 </td>
+   <td style="text-align:left;"> 2026-12-21 19:27:29 </td>
+   <td style="text-align:left;"> 00:36:41 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b22a1953fe1c26932f4e296 </td>
+   <td style="text-align:left;"> at6mv7mn </td>
+   <td style="text-align:left;"> 7obhampd </td>
+   <td style="text-align:left;"> 6b297c91e9d3f9acb4ed5908 </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1920 </td>
+   <td style="text-align:right;"> 1080 </td>
+   <td style="text-align:left;"> 2026-12-21 19:23:38 </td>
+   <td style="text-align:left;"> 00:32:36 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b22a223965659226b7c6c11 </td>
+   <td style="text-align:left;"> 1h4dr0k1 </td>
+   <td style="text-align:left;"> ztlppxm1 </td>
+   <td style="text-align:left;"> 6b299cebfb031dbf99db66ef </td>
+   <td style="text-align:left;"> perception </td>
+   <td style="text-align:right;"> 1536 </td>
+   <td style="text-align:right;"> 960 </td>
+   <td style="text-align:left;"> 2026-12-21 21:41:35 </td>
+   <td style="text-align:left;"> 00:31:07 </td>
+   <td style="text-align:left;"> TRUE </td>
+  </tr>
+</tbody>
+</table>
+</div>
+</body></html>

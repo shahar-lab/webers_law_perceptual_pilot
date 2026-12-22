@@ -1,0 +1,48 @@
+prolific_id,status,time_taken_s,age,sex,gender,handedness,ethnicity,country_of_birth,country_of_residence,nationality,language,student_status,employment_status,vision,depression,authenticity_check,bot_check,has_session_data
+57b345d276b2ea0001c988bc,AWAITING REVIEW,1991,46,Female,Woman (including Trans Female/Trans Woman),Right-handed,White,United Kingdom,United Kingdom,United Kingdom,English,No,"Not in paid work (e.g. homemaker', 'retired or disabled)",Yes,No,Pass,high,TRUE
+5af1c4dfaec2b600010a96c9,AWAITING REVIEW,2219,57,Female,Woman (including Trans Female/Trans Woman),Left-handed,White,United States,United States,United States,English,No,Other,Yes,No,Pass,high,TRUE
+5f46c67a25a21808e955969a,AWAITING REVIEW,2265,41,Female,Woman (including Trans Female/Trans Woman),Right-handed,Other,South Africa,South Africa,South Africa,English,No,Unemployed (and job seeking),Yes,No,Pass,high,TRUE
+653129416eb74adb10bb7c42,AWAITING REVIEW,2177,36,Female,Woman (including Trans Female/Trans Woman),Right-handed,White,Canada,Canada,Canada,English,Yes,Other,Yes,No,Pass,high,TRUE
+6658b4ae84cb793eeaa040b1,AWAITING REVIEW,2110,41,Female,Woman (including Trans Female/Trans Woman),Right-handed,White,United Kingdom,United Kingdom,United Kingdom,English,No,Part-Time,Yes,No,Pass,high,TRUE
+66854a3fe3ee6c65ff1c3952,AWAITING REVIEW,2076,23,Male,Man (including Trans Male/Trans Man),Right-handed,Black,Ireland,South Africa,South Africa,English,No,Unemployed (and job seeking),Yes,No,Pass,high,TRUE
+67894e51fef93dd9d83fb204,AWAITING REVIEW,1976,55,Female,Woman (including Trans Female/Trans Woman),Right-handed,White,Canada,Canada,Canada,English,No,Part-Time,Yes,No,Pass,high,TRUE
+67d0971411da4a743278e0e5,AWAITING REVIEW,2130,24,Male,Man (including Trans Male/Trans Man),Right-handed,Black,Canada,Canada,Nigeria,English,No,Full-Time,Yes,No,Pass,high,TRUE
+69177143d6297ce570f124ec,AWAITING REVIEW,1977,27,Female,Woman (including Trans Female/Trans Woman),Right-handed,White,New Zealand,New Zealand,New Zealand,English,No,Full-Time,Yes,No,Pass,high,TRUE
+6998153b1d28ff630545fa88,AWAITING REVIEW,2066,27,Male,Man (including Trans Male/Trans Man),Right-handed,Mixed,Canada,Canada,Canada,English,Yes,Full-Time,Yes,No,Pass,high,TRUE
+69e8b29dc4b30b861d3a0b5d,AWAITING REVIEW,2086,30,Male,Man (including Trans Male/Trans Man),Right-handed,Black,United States,South Africa,South Africa,English,No,Full-Time,Yes,No,Pass,high,TRUE
+69f74c1bb1e5fc5a69ea0121,AWAITING REVIEW,2334,36,Male,Man (including Trans Male/Trans Man),Right-handed,Black,Nigeria,United Kingdom,Nigeria,English,Yes,Part-Time,Yes,No,Pass,high,TRUE
+69fcb733a359eaeff49f1730,AWAITING REVIEW,2205,31,Male,Man (including Trans Male/Trans Man),Right-handed,Black,Nigeria,Canada,Canada,English,No,Unemployed (and job seeking),Yes,No,Pass,high,TRUE
+6a04ba68fd3445051e826000,AWAITING REVIEW,2571,48,Male,Man (including Trans Male/Trans Man),Right-handed,Black,United Kingdom,United Kingdom,United Kingdom,English,No,Full-Time,Yes,No,Pass,high,TRUE
+6a106b5d33b08b727cb82c65,AWAITING REVIEW,1924,29,Male,Man (including Trans Male/Trans Man),Right-handed,White,United Kingdom,United Kingdom,United Kingdom,English,No,Full-Time,Yes,No,Pass,high,TRUE
+6a1759a83da9f4ed875b332d,AWAITING REVIEW,2304,37,Male,Man (including Trans Male/Trans Man),Right-handed,Black,United Kingdom,United Kingdom,United Kingdom,English,No,Full-Time,Yes,No,Pass,high,TRUE
+6a19b14498b3d36bccc467cb,AWAITING REVIEW,2140,37,Female,Woman (including Trans Female/Trans Woman),Right-handed,Black,Nigeria,Canada,Nigeria,English,No,Full-Time,Yes,No,Pass,high,TRUE
+6ab08c18e7bd79ec1b1a5bba,AWAITING REVIEW,1910,52,Female,Woman (including Trans Female/Trans Woman),Right-handed,White,United States,United States,United States,English,No,Part-Time,Yes,No,Pass,high,TRUE
+6ada36c9b7d067938d00f59f,AWAITING REVIEW,2216,50,Female,Woman (including Trans Female/Trans Woman),Right-handed,Prefer not to say,United Kingdom,United Kingdom,United Kingdom,English,No,Part-Time,Yes,No,Pass,high,TRUE
+6adb5966d9ba8e133249bf48,AWAITING REVIEW,2127,24,Female,Woman (including Trans Female/Trans Woman),Right-handed,Black,United States,United Kingdom,United Kingdom,English,No,Full-Time,Yes,No,Pass,high,TRUE
+6af44a4622cbd3020d3ecbc8,AWAITING REVIEW,2234,43,Female,Woman (including Trans Female/Trans Woman),Right-handed,Black,United Kingdom,United Kingdom,United Kingdom,English,No,Part-Time,Yes,No,NA,high,TRUE
+6af63823ff3a20e94db86d54,AWAITING REVIEW,2741,41,Male,Man (including Trans Male/Trans Man),Right-handed,Black,Nigeria,United Kingdom,Nigeria,English,Yes,Full-Time,Yes,No,Pass,high,TRUE
+6af8833b893cb3293e7a2230,AWAITING REVIEW,2065,28,Female,Woman (including Trans Female/Trans Woman),Right-handed,White,United Kingdom,United Kingdom,United Kingdom,English,Yes,Unemployed (and job seeking),Yes,No,Pass,high,TRUE
+6afb20d703cb9f9a358d4aca,AWAITING REVIEW,2296,34,Male,Man (including Trans Male/Trans Man),Right-handed,Black,United States,United States,United States,English,No,Part-Time,Yes,No,Pass,high,TRUE
+6afb4a7613dfd9803268c182,AWAITING REVIEW,2223,28,Female,Woman (including Trans Female/Trans Woman),Right-handed,White,United States,United States,United States,English,Yes,Part-Time,Yes,No,Pass,high,TRUE
+6afc26995c8bc20cda104692,AWAITING REVIEW,2257,19,Female,Woman (including Trans Female/Trans Woman),Right-handed,Asian,United Kingdom,United Kingdom,United Kingdom,English,Yes,Part-Time,Yes,No,Pass,high,TRUE
+6afd7ac2f3c47f0e5c49ee9d,AWAITING REVIEW,2067,18,Male,Man (including Trans Male/Trans Man),Right-handed,Black,Nigeria,United Kingdom,United Kingdom,English,Yes,Part-Time,Yes,No,Pass,high,TRUE
+6afdad40f7132ba20194f2e0,AWAITING REVIEW,2035,27,Female,Woman (including Trans Female/Trans Woman),Right-handed,Black,Nigeria,United Kingdom,United Kingdom,English,Yes,Full-Time,Yes,No,Pass,high,TRUE
+6afddd494af60cb244070089,AWAITING REVIEW,2224,29,Female,Woman (including Trans Female/Trans Woman),Right-handed,Black,Nigeria,United Kingdom,Nigeria,English,No,Full-Time,Yes,No,Pass,high,TRUE
+6afe4c7b058ae6e68d075a1f,AWAITING REVIEW,2150,32,Male,Man (including Trans Male/Trans Man),Right-handed,Black,United Kingdom,United Kingdom,United Kingdom,English,No,Full-Time,Yes,No,Pass,high,TRUE
+6afee53a55ed97ea253904f8,AWAITING REVIEW,3058,44,Male,Man (including Trans Male/Trans Man),Right-handed,Black,Nigeria,United Kingdom,United Kingdom,English,No,Full-Time,Yes,No,Pass,high,TRUE
+6b001e1bb5bda3146db8bc24,AWAITING REVIEW,1979,39,Male,Man (including Trans Male/Trans Man),Right-handed,White,United Kingdom,United Kingdom,United Kingdom,English,No,Full-Time,Yes,No,Pass,high,TRUE
+6b0552ff560ceedfd18359c3,AWAITING REVIEW,2020,44,Female,Woman (including Trans Female/Trans Woman),Right-handed,White,United Kingdom,United Kingdom,United Kingdom,English,No,Full-Time,Yes,No,Pass,high,TRUE
+6b057f1ad2f5bf48fc37adc0,AWAITING REVIEW,2039,21,Male,Man (including Trans Male/Trans Man),Right-handed,Black,United Kingdom,United Kingdom,United Kingdom,English,No,Full-Time,Yes,No,Pass,high,TRUE
+6b05fb1d364ca2cbe78d7f21,AWAITING REVIEW,1963,56,Female,Woman (including Trans Female/Trans Woman),Left-handed,White,United Kingdom,United Kingdom,United Kingdom,English,No,Part-Time,Yes,No,Pass,high,TRUE
+6b06c51509cacd4312a2ddf5,AWAITING REVIEW,2072,35,Male,Man (including Trans Male/Trans Man),Ambidextrous,Black,United Kingdom,United Kingdom,United Kingdom,English,No,Full-Time,Yes,No,Pass,high,TRUE
+6b0809cc739891ebc052363f,AWAITING REVIEW,2357,24,Male,Man (including Trans Male/Trans Man),Right-handed,Black,United Kingdom,United Kingdom,United Kingdom,English,No,Full-Time,Yes,No,Pass,high,TRUE
+6b0895b99e2d6387826e9900,AWAITING REVIEW,2230,29,Male,Man (including Trans Male/Trans Man),Ambidextrous,Black,Nigeria,United Kingdom,Nigeria,English,No,Full-Time,Yes,No,Pass,high,TRUE
+6b0ab2966cbaf61610dfa26b,AWAITING REVIEW,2206,50,Female,Woman (including Trans Female/Trans Woman),Right-handed,Black,United Kingdom,United Kingdom,United Kingdom,English,No,Full-Time,Yes,No,Pass,high,TRUE
+6b1350fab412a01f28d9f383,AWAITING REVIEW,2241,33,Female,Woman (including Trans Female/Trans Woman),Right-handed,Asian,United Kingdom,United Kingdom,United Kingdom,English,No,Part-Time,Yes,No,Pass,high,TRUE
+6b169af34ef430088008dc67,AWAITING REVIEW,2020,24,Female,Woman (including Trans Female/Trans Woman),Right-handed,Black,Zimbabwe,Australia,Australia,English,No,Full-Time,Yes,No,Pass,high,TRUE
+6b17df945376cd13e912e5c4,AWAITING REVIEW,2148,43,Male,Man (including Trans Male/Trans Man),Ambidextrous,Black,United States,United Kingdom,United Kingdom,English,No,Full-Time,Yes,No,Pass,high,TRUE
+6b1a9a155b075c1e1bcccdaf,AWAITING REVIEW,2200,32,Female,Woman (including Trans Female/Trans Woman),Right-handed,White,United Kingdom,United Kingdom,United Kingdom,English,No,Full-Time,Yes,No,Pass,high,TRUE
+6b1ad9f06058cf0e620c257b,AWAITING REVIEW,2592,31,Male,Man (including Trans Male/Trans Man),Right-handed,NA,United Kingdom,United Kingdom,United Kingdom,English,No,Full-Time,Yes,No,NA,high,TRUE
+6b202e5732cf3deb56f2c068,AWAITING REVIEW,2381,27,Male,Man (including Trans Male/Trans Man),Right-handed,Black,United States,United Kingdom,Nigeria,English,No,Full-Time,Yes,No,Pass,high,TRUE
+6b22a1953fe1c26932f4e296,AWAITING REVIEW,2183,36,Male,Man (including Trans Male/Trans Man),Right-handed,White,United Kingdom,United Kingdom,United Kingdom,English,No,Full-Time,Yes,No,Pass,high,TRUE
+6b22a223965659226b7c6c11,AWAITING REVIEW,1907,32,Male,Man (including Trans Male/Trans Man),Right-handed,White,United Kingdom,United Kingdom,Ireland,English,No,Full-Time,Yes,No,Pass,high,TRUE

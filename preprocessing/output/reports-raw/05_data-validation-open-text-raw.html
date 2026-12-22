@@ -1,0 +1,390 @@
+<html><head><meta charset="UTF-8">
+<title>Data type validation: open-text</title>
+<style>
+body { font-family: -apple-system, Segoe UI, Helvetica, Arial, sans-serif;
+       max-width: 1100px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+h1 { border-bottom: 2px solid #333; padding-bottom: 0.3rem; }
+h2 { margin-top: 2rem; color: #333; }
+table { border-collapse: separate; border-spacing: 0; margin: 0.5rem 0 1.5rem; font-size: 0.9rem; }
+th, td { border: 1px solid #ddd; padding: 4px 10px; text-align: left; white-space: nowrap; }
+tbody tr:nth-child(even) { background: #f6f6f6; }
+tbody tr:hover { background: #eef4fb; }
+.scroll-x { overflow: auto; max-height: 20rem; border: 1px solid #ddd; margin-bottom: 1.5rem; }
+.scroll-x table { margin: 0; border: none; }
+.scroll-x thead th,
+.scroll-x thead td { position: sticky; z-index: 3; }
+.scroll-x thead tr:nth-child(1) th { top: 0; background: #333; color: #fff; }
+.scroll-x thead tr:nth-child(2) td { top: 2em; background: #e2e6ea; }
+.scroll-x thead tr:nth-child(3) td { top: 4em; background: #e2e6ea; }
+.meta-row { background: #e2e6ea !important; font-style: italic; }
+</style></head><body>
+<h1>Data type validation: open-text</h1>
+<h2>Data (50 rows)</h2>
+<div class="scroll-x">
+<table>
+ <thead>
+  <tr>
+   <th style="text-align:left;"> prolific_id </th>
+   <th style="text-align:left;"> task_explanation </th>
+   <th style="text-align:right;"> explanation_rt </th>
+   <th style="text-align:left;"> experience_feedback </th>
+   <th style="text-align:right;"> experience_rt </th>
+  </tr>
+ <tr class="meta-row"><td>factor</td><td>character</td><td>numeric</td><td>character</td><td>numeric</td></tr>
+<tr class="meta-row"><td>50 distinct values</td><td></td><td>[9207 to 187527]</td><td></td><td>[7920 to 159144]</td></tr>
+</thead>
+<tbody>
+  <tr>
+   <td style="text-align:left;"> 57b345d276b2ea0001c988bc </td>
+   <td style="text-align:left;"> i have to decide which image i find most pleasent </td>
+   <td style="text-align:right;"> 40295 </td>
+   <td style="text-align:left;"> it was easy to do </td>
+   <td style="text-align:right;"> 12991 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 5af1c4dfaec2b600010a96c9 </td>
+   <td style="text-align:left;"> click the arrow position of the picture that makes you feel more pleasant </td>
+   <td style="text-align:right;"> 29442 </td>
+   <td style="text-align:left;"> no simple but dumb I suppose </td>
+   <td style="text-align:right;"> 28835 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 5f46c67a25a21808e955969a </td>
+   <td style="text-align:left;"> I need to use the the left and right arrow keys to choose and indicate with image I find more pleasant within 10 seconds. After 10 seconds the next trial will begin automatically </td>
+   <td style="text-align:right;"> 85728 </td>
+   <td style="text-align:left;"> No everything was fine </td>
+   <td style="text-align:right;"> 13593 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 653129416eb74adb10bb7c42 </td>
+   <td style="text-align:left;"> Indicate which picture makes me feel more pleasant </td>
+   <td style="text-align:right;"> 16608 </td>
+   <td style="text-align:left;"> I was taken back by how many gruesome pictures there were. Overall everything was fine. </td>
+   <td style="text-align:right;"> 36136 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6658b4ae84cb793eeaa040b1 </td>
+   <td style="text-align:left;"> I need to look at two images side by side and decided which one I find more pleasant. Clicking the left or right arrow depending on which image I chose. </td>
+   <td style="text-align:right;"> 43137 </td>
+   <td style="text-align:left;"> Some very disturbing images. Nothing unclear. </td>
+   <td style="text-align:right;"> 31394 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 66854a3fe3ee6c65ff1c3952 </td>
+   <td style="text-align:left;"> I have to decide which 2 pictures are more pleasant to watch and I have to choose by click the left arrow key for the image or right arrow key for the right image. </td>
+   <td style="text-align:right;"> 71221 </td>
+   <td style="text-align:left;"> Every image loaded and responsive </td>
+   <td style="text-align:right;"> 45270 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 67894e51fef93dd9d83fb204 </td>
+   <td style="text-align:left;"> pic the image that seems more pleasant to oneself. </td>
+   <td style="text-align:right;"> 32339 </td>
+   <td style="text-align:left;"> no, great </td>
+   <td style="text-align:right;"> 14784 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 67d0971411da4a743278e0e5 </td>
+   <td style="text-align:left;"> I should choose which image is more pleasant to me by using either the left arrow key or the right arrow key </td>
+   <td style="text-align:right;"> 97646 </td>
+   <td style="text-align:left;"> It was a nice one except the duration for viewing image was too long </td>
+   <td style="text-align:right;"> 64364 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69177143d6297ce570f124ec </td>
+   <td style="text-align:left;"> Look at two images and decide which one is more pleasant to me. I need to look in the centre of the screen at the cross and then click on either the left or right arrow keys to indicate what image I think is more pleasant. </td>
+   <td style="text-align:right;"> 42987 </td>
+   <td style="text-align:left;"> Nothing was unclear, some of the photos were not very nice to look at! </td>
+   <td style="text-align:right;"> 16712 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6998153b1d28ff630545fa88 </td>
+   <td style="text-align:left;"> pick the image that is pleasant to me in 10 seconds </td>
+   <td style="text-align:right;"> 29733 </td>
+   <td style="text-align:left;"> It was an interesting task. </td>
+   <td style="text-align:right;"> 25644 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69c9bf858933c0f904fdc224 </td>
+   <td style="text-align:left;"> I choose what picture makes me feel more pleasant </td>
+   <td style="text-align:right;"> 16868 </td>
+   <td style="text-align:left;"> it was very long... </td>
+   <td style="text-align:right;"> 12301 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69e8b29dc4b30b861d3a0b5d </td>
+   <td style="text-align:left;"> To rate which picture is pleasant to me </td>
+   <td style="text-align:right;"> 46403 </td>
+   <td style="text-align:left;"> I really enjoyed the task and it was easy to complete </td>
+   <td style="text-align:right;"> 34253 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69f74c1bb1e5fc5a69ea0121 </td>
+   <td style="text-align:left;"> Using the directional arrow keys, choose which picture makes me feel pleasant </td>
+   <td style="text-align:right;"> 53403 </td>
+   <td style="text-align:left;"> It was straight and clear </td>
+   <td style="text-align:right;"> 60053 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 69fcb733a359eaeff49f1730 </td>
+   <td style="text-align:left;"> We were requested to select the picture that is more pleasant among the two pictures been displayed. Each pictures last for 10 sec. </td>
+   <td style="text-align:right;"> 89814 </td>
+   <td style="text-align:left;"> The task was very clear and educating. </td>
+   <td style="text-align:right;"> 52080 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a04ba68fd3445051e826000 </td>
+   <td style="text-align:left;"> I will be shown two pictures amd within 10 seconds I need to pick the picture that feels more pleasant to me </td>
+   <td style="text-align:right;"> 65011 </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:right;"> 7920 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a106b5d33b08b727cb82c65 </td>
+   <td style="text-align:left;"> press left or right to see weather a picture is more or less appealing than the other to me, a short sound will be made when my response is recorded! </td>
+   <td style="text-align:right;"> 38945 </td>
+   <td style="text-align:left;"> it was good overall no issues, some disturbing photos which made me jump but ok!! haha </td>
+   <td style="text-align:right;"> 33389 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a1759a83da9f4ed875b332d </td>
+   <td style="text-align:left;"> I will be shown pairs of images one at a time and need to choose whichever one feels more pleasant based on my own impressions </td>
+   <td style="text-align:right;"> 159581 </td>
+   <td style="text-align:left;"> It was awesome experience, clear and straightforward </td>
+   <td style="text-align:right;"> 54748 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6a19b14498b3d36bccc467cb </td>
+   <td style="text-align:left;"> I will look at two pictures and choose the one that makes me feel more pleasant using the left or right arrow key. Imust make choice within 0 seconds based on i feel at the moment </td>
+   <td style="text-align:right;"> 138483 </td>
+   <td style="text-align:left;"> nothing was unclear </td>
+   <td style="text-align:right;"> 17760 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6ab08c18e7bd79ec1b1a5bba </td>
+   <td style="text-align:left;"> I need to compare each picture and i choose using the arrow keys as to which picture makes me feel more pleasant </td>
+   <td style="text-align:right;"> 31056 </td>
+   <td style="text-align:left;"> It was easy. But it took too long between showing us the next set of photos </td>
+   <td style="text-align:right;"> 22380 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6ada36c9b7d067938d00f59f </td>
+   <td style="text-align:left;"> two pictures will appear side by side of the + sign, within 10secs, i will have to choose which of them makes me feel pleasant. Left key for left side picture, right key for right side picture. </td>
+   <td style="text-align:right;"> 120998 </td>
+   <td style="text-align:left;"> it was straight forward. </td>
+   <td style="text-align:right;"> 24917 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6adb5966d9ba8e133249bf48 </td>
+   <td style="text-align:left;"> To select an image that makes me feel pleasant </td>
+   <td style="text-align:right;"> 28554 </td>
+   <td style="text-align:left;"> it was a fair task </td>
+   <td style="text-align:right;"> 15140 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6aef9012eaf98b64b1037add </td>
+   <td style="text-align:left;"> Indicate which picture makes me feel more pleasant </td>
+   <td style="text-align:right;"> 9207 </td>
+   <td style="text-align:left;"> fairly straightforward </td>
+   <td style="text-align:right;"> 11884 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af44a4622cbd3020d3ecbc8 </td>
+   <td style="text-align:left;"> Pick a picture that is most pleasant to you from two images within 10seconds </td>
+   <td style="text-align:right;"> 101250 </td>
+   <td style="text-align:left;"> My experience with the task was good, even though some images were quite disturbing. It was very clear and easy. </td>
+   <td style="text-align:right;"> 99387 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af63823ff3a20e94db86d54 </td>
+   <td style="text-align:left;"> My task is to pick which picture is most pleasant to me within 10secs and i'll hear a beep </td>
+   <td style="text-align:right;"> 55276 </td>
+   <td style="text-align:left;"> everything was clear </td>
+   <td style="text-align:right;"> 22018 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6af8833b893cb3293e7a2230 </td>
+   <td style="text-align:left;"> i need to indicate which picture is more pleasant by using the arrow keys on my keyboard </td>
+   <td style="text-align:right;"> 12958 </td>
+   <td style="text-align:left;"> i did not like a lot of the images and i dont understand the point of it. most were not pleasant at all </td>
+   <td style="text-align:right;"> 20530 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afb20d703cb9f9a358d4aca </td>
+   <td style="text-align:left;"> In this task, i am asked to choose between two images, the image that feels more visually appealing, comfortable. </td>
+   <td style="text-align:right;"> 187527 </td>
+   <td style="text-align:left;"> No </td>
+   <td style="text-align:right;"> 12270 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afb4a7613dfd9803268c182 </td>
+   <td style="text-align:left;"> to choose between two photos which one is pleasant to me. By pressing the left key to choose the left photo as the pleasant one and the right key for the photo on the right to be pleasant. </td>
+   <td style="text-align:right;"> 90756 </td>
+   <td style="text-align:left;"> the experience was great and nothing was unclear or difficult </td>
+   <td style="text-align:right;"> 159144 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afc26995c8bc20cda104692 </td>
+   <td style="text-align:left;"> place your fingers in a way that its easy to press the left and right arrow so you can show if the image is pleasant or not </td>
+   <td style="text-align:right;"> 87162 </td>
+   <td style="text-align:left;"> it was all clear. there were some disturbing images </td>
+   <td style="text-align:right;"> 26356 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afd7ac2f3c47f0e5c49ee9d </td>
+   <td style="text-align:left;"> pick the pleasant picture by clicking either the left or right key to pick them </td>
+   <td style="text-align:right;"> 39527 </td>
+   <td style="text-align:left;"> it was fun </td>
+   <td style="text-align:right;"> 10166 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afdad40f7132ba20194f2e0 </td>
+   <td style="text-align:left;"> select images that are pleasant to me </td>
+   <td style="text-align:right;"> 39161 </td>
+   <td style="text-align:left;"> no </td>
+   <td style="text-align:right;"> 12544 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afddd494af60cb244070089 </td>
+   <td style="text-align:left;"> Select the picture that makes me feel more pleasant by selecting the appropriate arrow key on the keyboard. </td>
+   <td style="text-align:right;"> 48423 </td>
+   <td style="text-align:left;"> I was sometimes faced with two unpleasant pictures, and I was forced to pick one, which was difficult. </td>
+   <td style="text-align:right;"> 55956 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afe4c7b058ae6e68d075a1f </td>
+   <td style="text-align:left;"> pick the picture that is more pleasing to me using my left and right keypad to make my decision </td>
+   <td style="text-align:right;"> 41241 </td>
+   <td style="text-align:left;"> everything went fine </td>
+   <td style="text-align:right;"> 19223 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6afee53a55ed97ea253904f8 </td>
+   <td style="text-align:left;"> I'm to select a picture that makes me feel more pleasant using the left and right arrow keys. A sound would be made to notify me that my selection has been accepted in 10 seconds. </td>
+   <td style="text-align:right;"> 93261 </td>
+   <td style="text-align:left;"> It was ok. </td>
+   <td style="text-align:right;"> 20135 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b001e1bb5bda3146db8bc24 </td>
+   <td style="text-align:left;"> I need to select which picture makes me feel more pleasant. </td>
+   <td style="text-align:right;"> 19906 </td>
+   <td style="text-align:left;"> Very tedious and mind numbing but i do hope you get what you need from my responses. </td>
+   <td style="text-align:right;"> 51668 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0552ff560ceedfd18359c3 </td>
+   <td style="text-align:left;"> Look at the cross in the middle of the screen until 2 pictures are shown. chose which picture i think is most pleasant </td>
+   <td style="text-align:right;"> 28494 </td>
+   <td style="text-align:left;"> It was easy to complete. Some of the pictures were very unpleasant to look at </td>
+   <td style="text-align:right;"> 22026 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b057f1ad2f5bf48fc37adc0 </td>
+   <td style="text-align:left;"> I need to choose the picture that makes me feel pleasant out of two side-by-side pictures. </td>
+   <td style="text-align:right;"> 50932 </td>
+   <td style="text-align:left;"> Nothing was unclear. Everything was clear enough. </td>
+   <td style="text-align:right;"> 52723 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b05fb1d364ca2cbe78d7f21 </td>
+   <td style="text-align:left;"> press left/right arrow key depending on which picture I prefer. </td>
+   <td style="text-align:right;"> 47493 </td>
+   <td style="text-align:left;"> interesting </td>
+   <td style="text-align:right;"> 17452 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b06c51509cacd4312a2ddf5 </td>
+   <td style="text-align:left;"> is either i click on right arrow or left arrow to indicate a picture </td>
+   <td style="text-align:right;"> 62872 </td>
+   <td style="text-align:left;"> it straightforward </td>
+   <td style="text-align:right;"> 18092 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0809cc739891ebc052363f </td>
+   <td style="text-align:left;"> I am to choose the image that seems pleasing to me by making use of the arrow keys </td>
+   <td style="text-align:right;"> 32738 </td>
+   <td style="text-align:left;"> not at all </td>
+   <td style="text-align:right;"> 11668 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b086c1099d411e0e17ab4a9 </td>
+   <td style="text-align:left;"> pick the pictures that make me feel better </td>
+   <td style="text-align:right;"> 46002 </td>
+   <td style="text-align:left;"> it was fun at the end </td>
+   <td style="text-align:right;"> 46245 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0895b99e2d6387826e9900 </td>
+   <td style="text-align:left;"> Remain in this tab throughout this section. Use a physical keyboard Use the Left and Right arrow keys to respond to each pictures that is pleasant to me. </td>
+   <td style="text-align:right;"> 113273 </td>
+   <td style="text-align:left;"> None! The task was straight forward and I look forward to future opportunities in participation. Thank you! </td>
+   <td style="text-align:right;"> 82605 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b0ab2966cbaf61610dfa26b </td>
+   <td style="text-align:left;"> I am to pick a picture that makes me feel more pleasant at the moment out of the two pictures thst will be shown on the screen </td>
+   <td style="text-align:right;"> 115893 </td>
+   <td style="text-align:left;"> nothing was unclear and it is not difficult </td>
+   <td style="text-align:right;"> 28357 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1350fab412a01f28d9f383 </td>
+   <td style="text-align:left;"> There will be a cross in the middle and I need to look at that. There will be 2 pictures either side, and I need to use my left and right arrow to decide which one I feel is more pleasant. I will keep my fingers on the buttons and click left arrow for the left picture and right arrow for the right picture. </td>
+   <td style="text-align:right;"> 86043 </td>
+   <td style="text-align:left;"> The task itself was fine. I found myself clicking left or right based on my immediate reaction. Once I had a few seconds longer to observe both images, I feel I may have chosen differently. Some of them were equally awful and hard to choose between. </td>
+   <td style="text-align:right;"> 98511 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b169af34ef430088008dc67 </td>
+   <td style="text-align:left;"> see which of the side-by-side images looks more pleasant </td>
+   <td style="text-align:right;"> 37540 </td>
+   <td style="text-align:left;"> some images were too graphic but nothing was difficult </td>
+   <td style="text-align:right;"> 27751 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b17df945376cd13e912e5c4 </td>
+   <td style="text-align:left;"> I am to indicate what picture makes me feel more pleasant. </td>
+   <td style="text-align:right;"> 54364 </td>
+   <td style="text-align:left;"> It was straightforward </td>
+   <td style="text-align:right;"> 17576 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1a9a155b075c1e1bcccdaf </td>
+   <td style="text-align:left;"> I need to look at two pictures and decide which makes me feel more pleasant. I need to use the left arrow or left picture and the right arrow for the right picture </td>
+   <td style="text-align:right;"> 51482 </td>
+   <td style="text-align:left;"> Nothing was unclear but some of the images were more graphic than i was expecting. </td>
+   <td style="text-align:right;"> 33529 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b1ad9f06058cf0e620c257b </td>
+   <td style="text-align:left;"> select the picture i prefer based on my feling at the moment. </td>
+   <td style="text-align:right;"> 43888 </td>
+   <td style="text-align:left;"> It was a fantastic experience. </td>
+   <td style="text-align:right;"> 25474 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b202e5732cf3deb56f2c068 </td>
+   <td style="text-align:left;"> I will view pairs of images side by side and choose whichever one makes me feel more pleasant at the moment. </td>
+   <td style="text-align:right;"> 103281 </td>
+   <td style="text-align:left;"> MY experience was smooth and straightforward. The instructions were clear, and nothing was unclear or difficult. </td>
+   <td style="text-align:right;"> 124998 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b22a1953fe1c26932f4e296 </td>
+   <td style="text-align:left;"> Stare at the cross on the centre of the screen, then hit left or right to determine which picture is more pleasant to me </td>
+   <td style="text-align:right;"> 24908 </td>
+   <td style="text-align:left;"> Some pictures were awful - should have a bigger trigger warning. </td>
+   <td style="text-align:right;"> 140152 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 6b22a223965659226b7c6c11 </td>
+   <td style="text-align:left;"> I need to use my arow keys to select which of the images makes me feel more pleasant while looking at the cross in the middle of the screen </td>
+   <td style="text-align:right;"> 26705 </td>
+   <td style="text-align:left;"> I would have liked it to be clearer where i was supposed to look. SOme of the images really were unpleasant. id have liked to be able to go to the next image sooner </td>
+   <td style="text-align:right;"> 34003 </td>
+  </tr>
+</tbody>
+</table>
+</div>
+</body></html>
