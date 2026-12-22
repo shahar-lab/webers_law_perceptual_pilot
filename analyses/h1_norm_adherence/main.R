@@ -37,6 +37,25 @@ hdi_width           <- 0.90
 predicted_direction <- "above"
 scale_label         <- "log-odds of a norm-adherent choice"
 
+# Figure style shared by 05 and 06. Okabe-Ito: warm for negative valence, cool for positive.
+level_pal <- c("2" = "#D55E00", "3" = "#E69F00", "4" = "#CC79A7",
+               "6" = "#56B4E9", "7" = "#009E73", "8" = "#0072B2")
+step_pal  <- c("7 - 6" = "#56B4E9", "8 - 7" = "#0072B2",
+               "3 - 4" = "#E69F00", "2 - 3" = "#D55E00")
+
+posterior_theme <- theme_minimal(base_size = 13) +
+  theme(panel.grid             = element_blank(),
+        axis.title.y           = element_blank(),
+        axis.text.y            = element_blank(),
+        axis.ticks.y           = element_blank(),
+        axis.line.y            = element_blank(),
+        axis.line.x            = element_line(colour = "grey30"),
+        legend.position        = "inside",
+        legend.position.inside = c(1, 0.95),
+        legend.justification   = c("right", "top"),
+        legend.background      = element_blank(),
+        legend.key             = element_blank())
+
 #### EXECUTE PIPELINE ####
 
 # 1. Prepare the trials: valence_level as a factor, norm_adherent as 0/1.
@@ -52,5 +71,8 @@ source(file.path(code_dir, "03_diagnostics.R"))
 # 4. Step differences draw by draw, 90% HDI and pd -> output/04_step_differences.md.
 source(file.path(code_dir, "04_step_differences.R"))
 
-# 5. Posterior figure: A level means, B step differences -> output/05_posterior_h1.{pdf,png}.
+# 5. Level means: A log-odds, B probability -> output/05_posterior_h1.{pdf,png}.
 source(file.path(code_dir, "05_plot_posteriors.R"))
+
+# 6. Step differences -> output/06_posterior_steps.{pdf,png}.
+source(file.path(code_dir, "06_plot_steps.R"))

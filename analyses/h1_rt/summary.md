@@ -33,3 +33,5 @@
 
 - (Leave this section blank until the model is completely fitted and evaluated).
 - Posterior plots are produced via the `visualization` knowledge's posterior routing.
+- `output/05_posterior_h1` shows the level means: A in log ms, B in ms (`exp()` of each draw; the median RT of a participant at the group mean).
+- `output/06_posterior_steps` shows the four step differences: A in log ms (the preregistered test), B in ms (`exp(stronger) - exp(weaker)` within each draw). pd is the same on both scales; B is descriptive only.

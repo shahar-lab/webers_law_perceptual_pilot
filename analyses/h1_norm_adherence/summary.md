@@ -32,3 +32,5 @@
 
 - (Leave this section blank until the model is completely fitted and evaluated).
 - Posterior plots are produced via the `visualization` knowledge's posterior routing.
+- `output/05_posterior_h1` shows the level means: A in log-odds, B as probabilities (`plogis()` of each draw). B is the probability for a participant at the group mean, not the average of participants' probabilities.
+- `output/06_posterior_steps` shows the four step differences: A in log-odds (the preregistered test), B in probability units (`plogis(stronger) - plogis(weaker)` within each draw). pd is the same on both scales; B is descriptive only.
