@@ -24,9 +24,15 @@ task_raw <- task_choice_rows |>
 
 #### TYPE COERCION ####
 
+# Every image column shares one level set (all image IDs shown in the task), so an image
+# is the same level whether it was left, right, emotional, neutral or chosen.
+image_levels <- sort(unique(c(task_raw$emotional_image, task_raw$neutral_image)))
+image_cols   <- c("emotional_image", "neutral_image", "left_image", "right_image", "chosen_image")
+
 task_raw <- task_raw |>
   mutate(
     prolific_id       = factor(prolific_id),
+    across(all_of(image_cols), \(x) factor(x, levels = image_levels)),
     across(c(block, trial_in_block, valence_level), as.integer),
     category          = factor(category, levels = c("Animals", "Faces", "Landscapes", "Objects", "People")),
     valence_direction = factor(valence_direction, levels = c("negative", "positive")),
@@ -56,14 +62,14 @@ task_dictionary <- tribble(
   "category",          "factor",    "Picture category. Levels: Animals (reference), Faces, Landscapes, Objects, People.",
   "valence_level",     "integer",   "Valence rating of the emotional picture: 2-4 negative, 6-8 positive.",
   "valence_direction", "factor",    "Levels: negative (reference), positive.",
-  "emotional_image",   "character", "Image ID of the emotional picture.",
-  "neutral_image",     "character", "Image ID of the neutral picture.",
-  "left_image",        "character", "Image ID shown on the left.",
-  "right_image",       "character", "Image ID shown on the right.",
+  "emotional_image",   "factor",    "Image ID of the emotional picture. Levels: every image ID in the task (shared by all image columns).",
+  "neutral_image",     "factor",    "Image ID of the neutral picture. Same levels.",
+  "left_image",        "factor",    "Image ID shown on the left. Same levels.",
+  "right_image",       "factor",    "Image ID shown on the right. Same levels.",
   "emotional_side",    "factor",    "Side of the emotional picture. Levels: left (reference), right.",
   "responded",         "logical",   "FALSE when the trial timed out with no key press.",
   "choice",            "factor",    "Side chosen. Levels: left (reference), right. NA when no response.",
-  "chosen_image",      "character", "Image ID chosen. NA when no response.",
+  "chosen_image",      "factor",    "Image ID chosen. Same levels. NA when no response.",
   "chose_emotional",   "logical",   "Chose the emotional picture. NA when no response.",
   "norm_adherent",     "logical",   "Chose the more pleasant picture by its normative valence (positive emotional, or neutral over negative). NA when no response.",
   "rt",                "numeric",   "Response time from pair onset, ms. NA when no response.",

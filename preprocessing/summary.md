@@ -19,7 +19,7 @@
   - Each raw table writes a data-validation HTML.
 - **Raw to processed:**
   - Exclusions run one criterion per script, and `exclusion.md` lists each step with how many started, were excluded and remain.
-  - No calculated columns are added.
+  - No calculated columns are added. Processed `task.csv` drops `time_elapsed`, which stays in raw.
 
 ## 3. Exclusions and cutoffs
 

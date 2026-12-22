@@ -7,8 +7,9 @@ step12 <- readRDS(file.path(artifacts_dir, "12_after_rt.rds"))
 
 final_pids <- step12$after_missed_pids
 
-# Task: the trials that survived every exclusion step.
-task_processed <- step12$task_after_rt
+# Task: the trials that survived every exclusion step. time_elapsed stays in raw only.
+task_processed <- step12$task_after_rt |>
+  select(-time_elapsed)
 write_csv(task_processed, file.path(processed_dir, "task.csv"), na = "NA")
 
 # The per-participant tables keep the surviving participants only. They are filters,
