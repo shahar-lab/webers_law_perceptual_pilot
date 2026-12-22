@@ -1,37 +1,41 @@
 Job Card
 JOB
-Preprocess the Weber's law perceptual pilot: collected -> raw -> processed, with reports like PHQ9_VS_CBCU/preprocessing
+H1 (pilot): Bayesian hierarchical logistic regression of norm adherence on valence level, with step differences
 FOLDER
-preprocessing/ (new)
+analyses/h1_norm_adherence/ (new)
 ROUTED READS
-- 01-preprocessing/references/01_convert-collected-to-raw.md
-- 01-preprocessing/references/02_convert-raw-to-processed.md
-- 01-preprocessing/references/how-to-examine.md
-- 01-preprocessing/references/how-to-summarise-exclusions.md
-- 01-preprocessing/references/how-to-summarise-participants.md
-- 01-preprocessing/references/how-to-build-data-validation.md
-- 01-preprocessing/references/conversion-and-filter-traps.md
-- 01-preprocessing/references/handling-leaving-window.md
-- 01-preprocessing/assets/example-examining-report.md
-- 01-preprocessing/assets/example-data-validation.html
-CHECKS
-- Do we know what files from collected should be pulled to be converted to raw?
-- Do we know class and domain per column?
-- Do we know what counts as missing data ?
-- Participant-level exclusion criteria and cutoffs
-- Trial-level exclusion criteria and cutoffs
-- Calculated columns and formulae
-- Which demographic variables to report (age, sex, group, …)
-- raw, processed, or both
-- `window_exit_max` (one exit is one sequence of `left` trials)
+- regression/01_sampling_and_priors.md
+- regression/02_diagnostics.md
+- visualization/plot-types/plot-posterior.md
+- visualization/plot-types/plot-posterior.png
+- visualization/standards/EXPORT_STANDARD.md
+- visualization/standards/COLOR_STANDARD.md
+- visualization/standards/PANEL_TAGGING_STANDARD.md
 SPECIFICATION
-- Model the pipeline on PHQ9_VS_CBCU/preprocessing (structure, report style, exclusion.md, excerpts, RT plots).
-- Collected: 50 Pavlovia session CSVs (webers_law_emotions_*.csv), moved from data/ into data/collected/. Optional Prolific demographics export also in data/collected/ (step skipped until present).
-- Raw tables: task.csv (choice trials), practice.csv, open_text.csv (explanation, experience), session.csv (one row per participant), demographics.csv (when Prolific export exists). Validation HTML per raw table.
-- Missing: "null", "", "NA" -> NA.
-- Window exits (revised 2026-12-22): exclude participants with more than 3 exits during the task (window_exit_max = 3); no time-away criterion; applied (apply_window_exclusion = TRUE).
-- Participant exclusion: > 20% of 138 choice trials missed (no response).
-- Trial exclusion: no response, and RT < 150 ms.
-- Calculated columns: none beyond existing.
-- Demographics: age and sex from the Prolific export, when present.
-- Report folders: output/reports-collected, reports-raw, reports-processed.
+- Data: data/processed/task.csv (47 participants, 6,428 trials)
+- Formula: norm_adherent ~ 0 + valence_level + (0 + valence_level | prolific_id); valence_level factor (2, 3, 4, 6, 7, 8); cell-means coding
+- Condition omitted (pilot: perception only); full study adds condition and its interaction
+- Family: bernoulli(logit)
+- Priors: b ~ normal(0, 1.5); sd ~ exponential(1); cor ~ lkj(2)
+- Sampling: 4 chains, 2000 iter, 1000 warmup, seed 1234, cmdstanr
+- Effects: step differences 7-6, 8-7, 3-4, 2-3, draw by draw, on the log-odds scale; 90% HDI; pd
+- H1 criterion (this model): all four 90% HDIs entirely above 0
+- Figure: two panels — A six level means (non-effect), B four step differences (effect, zero line)
+
+Job Card
+JOB
+H1 (pilot): Bayesian hierarchical linear regression of log RT on valence level, with step differences
+FOLDER
+analyses/h1_rt/ (new)
+ROUTED READS
+- (same as above)
+SPECIFICATION
+- Data: data/processed/task.csv (47 participants, 6,428 trials)
+- Formula: log_rt ~ 0 + valence_level + (0 + valence_level | prolific_id); log_rt = log(rt in ms); cell-means coding
+- Condition omitted (pilot: perception only)
+- Family: gaussian
+- Priors: b ~ normal(7.5, 1); sigma ~ exponential(1); sd ~ exponential(1); cor ~ lkj(2)
+- Sampling: 4 chains, 2000 iter, 1000 warmup, seed 1234, cmdstanr
+- Effects: step differences 7-6, 8-7, 3-4, 2-3 on the log-RT scale; 90% HDI; pd
+- H1 criterion (this model): all four 90% HDIs entirely below 0
+- Figure: two panels — A six level means, B four step differences
