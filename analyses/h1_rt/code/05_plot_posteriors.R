@@ -38,7 +38,7 @@ panel_a <- plot_levels(level_draws,
                        label_format = "%s: [median = %.2f]")
 
 panel_b <- plot_levels(ms_draws,
-                       x_label      = "Valence-level mean (RT, ms)",
+                       x_label      = "Geometric-mean RT (ms)",
                        label_format = "%s: [median = %.0f ms]")
 
 p_final <- (panel_a / panel_b) +

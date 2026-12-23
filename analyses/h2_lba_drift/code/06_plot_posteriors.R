@@ -6,25 +6,6 @@
 level_draws <- readRDS(file.path(artifacts_dir, "05_level_draws.rds"))
 step_draws  <- readRDS(file.path(artifacts_dir, "05_step_draws.rds"))
 
-# Okabe-Ito: warm colours for negative valence, cool colours for positive (as in H1).
-level_pal <- c("2" = "#D55E00", "3" = "#E69F00", "4" = "#CC79A7",
-               "6" = "#56B4E9", "7" = "#009E73", "8" = "#0072B2")
-step_pal  <- c("7 - 6" = "#56B4E9", "8 - 7" = "#0072B2",
-               "3 - 4" = "#E69F00", "2 - 3" = "#D55E00")
-
-posterior_theme <- theme_minimal(base_size = 13) +
-  theme(panel.grid             = element_blank(),
-        axis.title.y           = element_blank(),
-        axis.text.y            = element_blank(),
-        axis.ticks.y           = element_blank(),
-        axis.line.y            = element_blank(),
-        axis.line.x            = element_line(colour = "grey30"),
-        legend.position        = "inside",
-        legend.position.inside = c(1, 0.95),
-        legend.justification   = c("right", "top"),
-        legend.background      = element_blank(),
-        legend.key             = element_blank())
-
 # Panel A: group-level tracking drifts (not effects: no zero line, no pd).
 level_stats <- level_draws |>
   group_by(valence_level) |>

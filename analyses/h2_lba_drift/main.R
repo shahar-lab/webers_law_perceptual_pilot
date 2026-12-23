@@ -54,6 +54,25 @@ rope      <- c(-0.1, 0.1)   # H2: each step's 90% HDI lies entirely above rope[2
 
 n_post_predict <- 100       # posterior draws simulated for the predictive check
 
+# Figure style shared by 06 and 07. Okabe-Ito: warm for negative valence, cool for positive.
+level_pal <- c("2" = "#D55E00", "3" = "#E69F00", "4" = "#CC79A7",
+               "6" = "#56B4E9", "7" = "#009E73", "8" = "#0072B2")
+step_pal  <- c("7 - 6" = "#56B4E9", "8 - 7" = "#0072B2",
+               "3 - 4" = "#E69F00", "2 - 3" = "#D55E00")
+
+posterior_theme <- theme_minimal(base_size = 13) +
+  theme(panel.grid             = element_blank(),
+        axis.title.y           = element_blank(),
+        axis.text.y            = element_blank(),
+        axis.ticks.y           = element_blank(),
+        axis.line.y            = element_blank(),
+        axis.line.x            = element_line(colour = "grey30"),
+        legend.position        = "inside",
+        legend.position.inside = c(1, 0.95),
+        legend.justification   = c("right", "top"),
+        legend.background      = element_blank(),
+        legend.key             = element_blank())
+
 #### EXECUTE PIPELINE ####
 
 # 1. Trials in EMC2 format: subjects, vg, R (emotional / neutral), rt in seconds.
@@ -74,3 +93,7 @@ source(file.path(code_dir, "05_step_differences.R"))
 
 # 6. Posterior figure: A tracking drifts, B steps with ROPE -> output/06_posterior_h2.{pdf,png}.
 source(file.path(code_dir, "06_plot_posteriors.R"))
+
+# 7. Exploratory: tracking sv levels and steps (no ROPE) -> output/07_posterior_sv.{pdf,png},
+#    output/07_sv_steps.{md,csv}.
+source(file.path(code_dir, "07_plot_sv.R"))

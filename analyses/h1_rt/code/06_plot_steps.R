@@ -51,7 +51,7 @@ panel_a <- plot_steps(step_draws,
                       x_label      = paste0("Step difference, stronger - weaker (", scale_label, ")"),
                       label_format = "%s: [median = %.2f, pd = %.2f%%]")
 panel_b <- plot_steps(ms_step_draws,
-                      x_label      = "Step difference, stronger - weaker (RT, ms)",
+                      x_label      = "Step difference, stronger - weaker (geometric-mean RT, ms)",
                       label_format = "%s: [median = %.0f ms, pd = %.2f%%]") +
   scale_x_continuous(breaks = scales::breaks_width(200))
 
