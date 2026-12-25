@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Perceptual pilot: results summary</title>
+<style>
+  @page { size: A4; margin: 16mm 17mm 16mm 17mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #1d1d1f; margin: 0; }
+  h1 { font-size: 19pt; margin: 0 0 2mm 0; line-height: 1.2; }
+  h2, h3 { break-after: avoid; page-break-after: avoid; }
+  table.compact { width: auto; min-width: 62%; }
+  h2 { font-size: 13.5pt; margin: 7mm 0 2mm 0; padding-bottom: 1mm; border-bottom: 1.5px solid #1d1d1f; }
+  h3 { font-size: 11pt; margin: 5mm 0 1.5mm 0; }
+  p { margin: 0 0 2.2mm 0; }
+  ul { margin: 0 0 2.5mm 0; padding-left: 5mm; }
+  li { margin-bottom: 0.8mm; }
+  .meta { color: #555; font-size: 9.5pt; margin-bottom: 5mm; }
+  table { border-collapse: collapse; width: 100%; font-size: 9pt; margin: 1.5mm 0 3mm 0; page-break-inside: avoid; }
+  th, td { text-align: left; padding: 1.3mm 2mm; border-bottom: 0.6px solid #c8c8c8; vertical-align: top; }
+  th { border-bottom: 1.2px solid #1d1d1f; font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .yes { color: #0b6b3a; font-weight: 600; }
+  .no  { color: #a33a00; font-weight: 600; }
+  .mixed { color: #8a6100; font-weight: 600; }
+  figure { margin: 3mm 0 4mm 0; page-break-inside: avoid; }
+  figure img { width: 76%; display: block; margin: 0 auto; }
+  figure.narrow img { width: 70%; }
+  figcaption { font-size: 8.6pt; color: #333; margin: 1.5mm auto 0 auto; line-height: 1.4; width: 90%; }
+  figcaption b { color: #1d1d1f; }
+  .box { border-left: 3px solid #1d1d1f; background: #f4f4f4; padding: 2.5mm 3.5mm; margin: 2mm 0 3mm 0; page-break-inside: avoid; }
+  .box p:last-child { margin-bottom: 0; }
+  .note { font-size: 8.6pt; color: #555; }
+  .pb { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<h1>Weber's law in emotional pictures: perceptual pilot results</h1>
+<div class="meta">Perception condition only &middot; 47 participants, 6,428 trials &middot; all images included &middot; 25 December 2026</div>
+
+<!-- ================= H1 ================= -->
+<h2>H1: Accuracy and response times</h2>
+<p><b>Prediction.</b> As emotional intensity increases, choices become more norm-adherent and faster. Each test uses four intensity steps (stronger &minus; weaker): 7&minus;6 and 8&minus;7 for positive pictures, 3&minus;4 and 2&minus;3 for negative pictures. Steps are summarised by their median, 90% HDI and probability of direction (pd).</p>
+
+<h3>Norm adherence (accuracy)</h3>
+<p>Norm adherence rises steadily with intensity on both sides of the scale. The probability of a norm-adherent choice goes from .65 (level 4) to .82 (3) to .94 (2) on the negative side, and from .71 (6) to .78 (7) to .89 (8) on the positive side. All four steps have 90% HDIs entirely above 0, so this part of H1 is supported.</p>
+
+<table class="compact">
+  <tr><th>Step</th><th class="num">Median (log-odds)</th><th class="num">90% HDI</th><th class="num">pd</th><th class="num">Median (probability)</th></tr>
+  <tr><td>7 &minus; 6</td><td class="num">0.39</td><td class="num">[0.16, 0.61]</td><td class="num">99.7%</td><td class="num">+.07</td></tr>
+  <tr><td>8 &minus; 7</td><td class="num">0.78</td><td class="num">[0.50, 1.05]</td><td class="num">100%</td><td class="num">+.10</td></tr>
+  <tr><td>3 &minus; 4</td><td class="num">0.91</td><td class="num">[0.72, 1.09]</td><td class="num">100%</td><td class="num">+.17</td></tr>
+  <tr><td>2 &minus; 3</td><td class="num">1.26</td><td class="num">[0.90, 1.61]</td><td class="num">100%</td><td class="num">+.12</td></tr>
+</table>
+
+<figure>
+  <img src="../../analyses/h1_norm_adherence/output/05_posterior_h1.png" alt="Posterior level means of norm adherence">
+  <figcaption><b>Figure 1. Norm adherence by valence level.</b> Posterior group-level means, (A) on the log-odds scale and (B) as the probability of a norm-adherent choice. Points and bars show the median and 90% HDI.</figcaption>
+</figure>
+
+<h3>Response times</h3>
+<p>RTs follow an inverted-U across the scale: choices are slowest at the mildest levels (4 and 6, about 2.6&ndash;2.7 s) and fastest at the most intense levels (2 and 8, about 2.3 s; geometric means). Three of the four steps are reliably faster. The exception is the mildest negative step, <b>3&minus;4</b>, which is near zero (&minus;41 ms) with an HDI that includes 0. The RT part of H1 is therefore not met under the strict all-four-steps criterion, although the overall pattern is in the predicted direction.</p>
+
+<table class="compact">
+  <tr><th>Step</th><th class="num">Median (log ms)</th><th class="num">90% HDI</th><th class="num">pd</th><th class="num">Median (ms)</th></tr>
+  <tr><td>7 &minus; 6</td><td class="num">&minus;0.044</td><td class="num">[&minus;0.082, &minus;0.012]</td><td class="num">98.3%</td><td class="num">&minus;114</td></tr>
+  <tr><td>8 &minus; 7</td><td class="num">&minus;0.091</td><td class="num">[&minus;0.135, &minus;0.045]</td><td class="num">99.98%</td><td class="num">&minus;217</td></tr>
+  <tr><td>3 &minus; 4</td><td class="num">&minus;0.015</td><td class="num">[&minus;0.052, 0.021]</td><td class="num">75.4%</td><td class="num">&minus;41</td></tr>
+  <tr><td>2 &minus; 3</td><td class="num">&minus;0.164</td><td class="num">[&minus;0.205, &minus;0.119]</td><td class="num">100%</td><td class="num">&minus;401</td></tr>
+</table>
+
+<figure>
+  <img src="../../analyses/h1_rt/output/05_posterior_h1.png" alt="Posterior level means of RT">
+  <figcaption><b>Figure 2. Response time by valence level.</b> Posterior group-level means, (A) on the log-ms scale and (B) as geometric-mean RT in ms. Points and bars show the median and 90% HDI.</figcaption>
+</figure>
+
+<!-- ================= H2 ================= -->
+<h2>H2: Drift rate increases with emotional intensity</h2>
+<p><b>Prediction.</b> The group-level drift rate (v) of the tracking accumulator increases with intensity. The hypothesis is met if all four step HDIs lie above the ROPE [&minus;0.1, 0.1].</p>
+<p><b>Result.</b> All four steps are positive (pd &ge; 99%) and three clear the ROPE. Only 7&minus;6 [0.05, 0.23] reaches into the ROPE, so H2 is formally not met, but the pattern is consistent with the hypothesis.</p>
+
+<table class="compact">
+  <tr><th>Step</th><th class="num">Median</th><th class="num">90% HDI</th><th class="num">pd</th><th class="num">% above ROPE</th><th>HDI above ROPE</th></tr>
+  <tr><td>7 &minus; 6</td><td class="num">0.14</td><td class="num">[0.05, 0.23]</td><td class="num">99.4%</td><td class="num">76.0%</td><td class="no">No</td></tr>
+  <tr><td>8 &minus; 7</td><td class="num">0.28</td><td class="num">[0.18, 0.39]</td><td class="num">100%</td><td class="num">99.6%</td><td class="yes">Yes</td></tr>
+  <tr><td>3 &minus; 4</td><td class="num">0.24</td><td class="num">[0.14, 0.35]</td><td class="num">100%</td><td class="num">98.7%</td><td class="yes">Yes</td></tr>
+  <tr><td>2 &minus; 3</td><td class="num">0.45</td><td class="num">[0.34, 0.56]</td><td class="num">100%</td><td class="num">100%</td><td class="yes">Yes</td></tr>
+</table>
+
+<figure>
+  <img src="../../analyses/h2_lba_drift/output/06_posterior_h2.png" alt="Posterior drift rates and steps">
+  <figcaption><b>Figure 3. Drift rate of the tracking accumulator.</b> (A) Group-level v per valence level. (B) Intensity steps (stronger &minus; weaker); the grey band marks the ROPE [&minus;0.1, 0.1]. Points and bars show the median and 90% HDI.</figcaption>
+</figure>
+
+<!-- ================= H3 ================= -->
+<h2>H3: Drift variability increases with emotional intensity</h2>
+<p><b>Prediction.</b> The group-level drift variability (sv) of the tracking accumulator increases with intensity. sv is on the natural scale, with the other accumulator's sv fixed at 1. The hypothesis is met if all four step HDIs lie entirely above 0; no ROPE is used.</p>
+<p><b>Result.</b> H3 is not met. Only one step, 2&minus;3, is above 0. The other three are centred near 0 (pd 57&ndash;80%). The single effect comes from valence 2: its sv (1.01, 90% HDI [0.92, 1.10]) stands above every other level, which all fall between 0.81 and 0.90. So sv does not increase with intensity across the scale. Instead, it is elevated specifically at the most intense negative level.</p>
+
+<table class="compact">
+  <tr><th>Step</th><th class="num">Median</th><th class="num">90% HDI</th><th class="num">pd</th><th>HDI above 0</th></tr>
+  <tr><td>7 &minus; 6</td><td class="num">&minus;0.01</td><td class="num">[&minus;0.09, 0.07]</td><td class="num">56.6%</td><td class="no">No</td></tr>
+  <tr><td>8 &minus; 7</td><td class="num">0.04</td><td class="num">[&minus;0.05, 0.12]</td><td class="num">79.6%</td><td class="no">No</td></tr>
+  <tr><td>3 &minus; 4</td><td class="num">&minus;0.02</td><td class="num">[&minus;0.10, 0.08]</td><td class="num">61.3%</td><td class="no">No</td></tr>
+  <tr><td>2 &minus; 3</td><td class="num">0.12</td><td class="num">[0.03, 0.21]</td><td class="num">98.6%</td><td class="yes">Yes</td></tr>
+</table>
+
+<figure>
+  <img src="../../analyses/h2_lba_drift/output/07_posterior_sv.png" alt="Posterior sv per level and steps">
+  <figcaption><b>Figure 4. Drift variability (sv) of the tracking accumulator.</b> (A) Group-level sv per valence level, natural scale; the dashed line marks the fixed sv of the other accumulator (1). (B) Intensity steps (stronger &minus; weaker). Points and bars show the median and 90% HDI.</figcaption>
+</figure>
+
+</body>
+</html>

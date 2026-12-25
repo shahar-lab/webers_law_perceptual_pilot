@@ -97,3 +97,6 @@ source(file.path(code_dir, "06_plot_posteriors.R"))
 # 7. Exploratory: tracking sv levels and steps (no ROPE) -> output/07_posterior_sv.{pdf,png},
 #    output/07_sv_steps.{md,csv}.
 source(file.path(code_dir, "07_plot_sv.R"))
+
+# 8. Simple view: sv posterior median per valence level, no intervals -> output/08_sv_by_valence.{pdf,png}.
+source(file.path(code_dir, "08_plot_sv_simple.R"))

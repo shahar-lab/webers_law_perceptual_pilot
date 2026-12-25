@@ -46,3 +46,4 @@
 - (Leave this section blank until the model is completely fitted and evaluated).
 - Posterior plots are produced via the `visualization` knowledge's posterior routing.
 - Exploratory, not preregistered: `output/07_posterior_sv` and `output/07_sv_steps` show the tracking accumulator's sv per valence level (natural scale, `exp()` of each draw; the other accumulator's sv is fixed at 1) and its steps (stronger - weaker). HDI and pd only; no ROPE was set for sv.
+- `output/08_sv_by_valence` is a simpler view of the same sv, made at the PI's request: one black point per valence level (posterior median, natural scale), connected by a line, with no intervals.
